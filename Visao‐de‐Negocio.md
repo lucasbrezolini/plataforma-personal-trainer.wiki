@@ -121,6 +121,8 @@ O processo ocorrerá da seguinte forma:
 
 Esse modelo permite maior organização, transparência e confiança na contratação dos serviços.
 
+<img width="792" height="1164" alt="diagramas-projeto drawio" src="https://github.com/user-attachments/assets/61acf3ca-052f-426d-ad6a-0bdcb65c2ef7" />
+
 ---
 
 # 2.2 Diagrama de Classes de Domínio
@@ -210,3 +212,5 @@ Profissional realiza Sessão
 Sessão gera Pagamento
 
 Sessão recebe Avaliação
+
+<img width="781" height="564" alt="diagrama de classes drawio" src="https://github.com/user-attachments/assets/5745f138-10b1-421c-a392-6afa7dd66b09" />

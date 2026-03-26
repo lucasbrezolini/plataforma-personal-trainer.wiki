@@ -74,34 +74,72 @@ Esse modelo apresenta baixa organização, pouca transparência e limita a visib
 
 ### Camila — Cliente em busca de um personal trainer
 
-Camila tem 31 anos, trabalha em período integral e quer retomar a prática de exercícios após um longo período sedentário. Ela não tem indicações de confiança e sente dificuldade em encontrar um profissional qualificado. Suas dores são:
+Camila tem 31 anos, trabalha em período integral e quer retomar a prática de exercícios após um longo período sedentário. Ela não tem indicações de confiança e sente dificuldade em encontrar um profissional qualificado.
 
+**Dores:**
 - Não sabe por onde começar a buscar um profissional confiável.
 - Tem receio de contratar alguém sem verificar qualificações ou experiência.
 - Perde tempo trocando mensagens para alinhar horários e valores antes de confirmar qualquer coisa.
 - Já marcou sessões que foram canceladas de última hora sem aviso formal.
 
+**Jornada atual (sem sistema):**
+
+1. Sente a necessidade de contratar um personal trainer.
+2. Pergunta a amigos, familiares e colegas de academia por indicações.
+3. Busca perfis no Instagram e TikTok sem critério objetivo de qualificação.
+4. Envia mensagem no WhatsApp ou Direct para dois ou três profissionais.
+5. Aguarda retorno — pode demorar horas ou não receber resposta.
+6. Negocia valores e horários por mensagens, sem formalização.
+7. Combina o primeiro treino sem contrato ou confirmação formal.
+8. Realiza o pagamento por PIX ou dinheiro, sem recibo.
+9. Remarca ou cancela sessões por mensagem, sem registro.
+10. Não tem visão do histórico de treinos realizados nem de sua evolução.
+
 ---
 
 ### Ricardo — Personal trainer autônomo
 
-Ricardo tem 28 anos e atua como personal trainer há quatro anos. Ele depende quase exclusivamente de indicações para conseguir novos alunos e sente que sua presença digital é insuficiente. Suas dores são:
+Ricardo tem 28 anos e atua como personal trainer há quatro anos. Ele depende quase exclusivamente de indicações para conseguir novos alunos e sente que sua presença digital é insuficiente.
 
+**Dores:**
 - Dificuldade em atrair clientes fora de sua rede de contatos próxima.
 - Gerencia sua agenda de forma manual, o que gera conflitos de horário com frequência.
 - Não possui histórico organizado das sessões realizadas nem dos pagamentos recebidos.
 - Não tem uma forma estruturada de coletar avaliações que aumentem sua credibilidade.
 
+**Jornada atual (sem sistema):**
+
+1. Divulga seus serviços no Instagram com posts e stories esporádicos.
+2. Recebe contatos por Direct ou WhatsApp e negocia individualmente com cada interessado.
+3. Anota agendamentos em caderno, planilha ou app de notas pessoal.
+4. Lembra os alunos das sessões por mensagens manuais no WhatsApp.
+5. Monta planos de treino em papel ou documento avulso, sem padronização.
+6. Recebe pagamentos por PIX ou dinheiro sem controle financeiro centralizado.
+7. Não tem histórico formal da evolução dos alunos nem dos exercícios realizados.
+8. Perde alunos por falta de organização ou por não conseguir demonstrar seu portfólio e especialidades de forma convincente.
+
 ---
 
 ### Fernanda — Paciente em busca de fisioterapia
 
-Fernanda tem 45 anos e precisa de fisioterapia para recuperação pós-cirúrgica. Ela não tem referências de profissionais na sua região e sente insegurança ao tentar contratar alguém por redes sociais. Suas dores são:
+Fernanda tem 45 anos e precisa de fisioterapia para recuperação pós-cirúrgica. Ela não tem referências de profissionais na sua região e sente insegurança ao tentar contratar alguém por redes sociais.
 
+**Dores:**
 - Não consegue comparar profissionais de forma objetiva (preço, especialidade, avaliações).
-- Tem dificuldade em encontrar horários compatíveis com sua rotina sem recorrer a longas trocas de mensagens.
+- Tem dificuldade em encontrar horários compatíveis com sua rotina sem longas trocas de mensagens.
 - Não há registro formal das sessões realizadas para acompanhar sua evolução.
 - Sente falta de transparência sobre os valores cobrados antes de iniciar o tratamento.
+
+**Jornada atual (sem sistema):**
+
+1. Recebe alta hospitalar com orientação para iniciar fisioterapia.
+2. Pede indicações ao médico e a conhecidos.
+3. Busca clínicas e profissionais autônomos no Google Maps e grupos de WhatsApp.
+4. Liga ou envia mensagem para verificar disponibilidade e especialidade.
+5. Agenda uma sessão sem clareza sobre o currículo do profissional.
+6. Vai ao atendimento sem saber com exatidão o valor cobrado.
+7. Não tem acesso ao histórico de sessões anteriores nem ao plano de tratamento.
+8. Avalia o profissional de forma verbal ou por grupos de WhatsApp, sem canal formal.
 
 ---
 
@@ -131,28 +169,29 @@ No modelo proposto, a plataforma funcionará como um marketplace digital para se
 
 O processo ocorrerá da seguinte forma:
 
+**Cadastro do profissional:**
+
 1. O profissional cria um perfil na plataforma.
+2. O profissional cadastra suas especialidades (ex.: musculação, reabilitação, pilates).
+3. O profissional monta seu portfólio com experiências, certificações e fotos.
+4. O profissional define o valor da sessão e a modalidade de atendimento (presencial ou online).
+5. O profissional configura sua agenda de disponibilidade, informando os slots de horário livres para booking.
 
-2. O profissional informa:
-- especialidade
-- experiência
-- valor da sessão
-- disponibilidade de horários
+**Contratação pelo cliente:**
 
-3. O cliente cria uma conta na plataforma.
+6. O cliente cria uma conta na plataforma.
+7. O cliente busca profissionais utilizando filtros como localização, especialidade e avaliações.
+8. O cliente visualiza o perfil, portfólio e disponibilidade do profissional.
+9. O cliente seleciona um slot disponível na agenda e solicita o agendamento de uma sessão de treinamento.
+10. O profissional recebe a solicitação e confirma o horário — o slot é marcado como ocupado.
+11. O sistema registra a sessão agendada e notifica ambas as partes.
 
-4. O cliente busca profissionais utilizando filtros como:
-- localização
-- especialidade
-- avaliações
+**Realização e acompanhamento:**
 
-5. O cliente seleciona um profissional e solicita o agendamento de uma sessão.
-
-6. O profissional recebe a solicitação e confirma o horário.
-
-7. O sistema registra a sessão agendada.
-
-8. Após a realização da sessão, o cliente pode avaliar o profissional.
+12. O profissional elabora ou atualiza o plano de treino do cliente, definindo os exercícios da sessão.
+13. A sessão é realizada e registrada no histórico do cliente e do profissional.
+14. O sistema processa o pagamento da sessão.
+15. Após a sessão, o cliente pode avaliar o profissional com nota e comentário.
 
 Esse modelo permite maior organização, transparência e confiança na contratação dos serviços.
 
@@ -162,90 +201,225 @@ Esse modelo permite maior organização, transparência e confiança na contrata
 
 # 2.2 Diagrama de Classes de Domínio
 
-## Classe Usuário
+## Diagrama atual (versão original)
 
-Representa qualquer pessoa cadastrada no sistema.
-
-Atributos:
-
-- id
-- nome
-- email
-- senha
-- telefone
-- localização
+<img width="781" height="564" alt="diagrama de classes drawio" src="https://github.com/user-attachments/assets/5745f138-10b1-421c-a392-6afa7dd66b09" />
 
 ---
 
-## Classe Cliente
+## Diagrama revisado (Mermaid)
 
-Especialização da classe Usuário que contrata serviços.
+```mermaid
+classDiagram
+    class Usuario {
+        +Long id
+        +String nome
+        +String email
+        +String senha
+        +String telefone
+        +String localizacao
+        +String fotoPerfil
+    }
 
-Atributos:
+    class Cliente {
+        +String objetivos
+    }
 
-- historicoSessões
+    class Profissional {
+        +String tipoProfissional
+        +String registroProfissional
+        +String descricaoProfissional
+        +Decimal valorSessao
+        +String modalidadeAtendimento
+    }
+
+    class Especialidade {
+        +Long id
+        +String nome
+        +String descricao
+    }
+
+    class Portfolio {
+        +Long id
+        +String titulo
+        +String descricao
+        +String tipo
+        +String midiaUrl
+        +Date dataPublicacao
+    }
+
+    class Agenda {
+        +Long id
+    }
+
+    class SlotDisponivel {
+        +Long id
+        +DateTime dataHoraInicio
+        +DateTime dataHoraFim
+        +String status
+    }
+
+    class Sessao {
+        +Long id
+        +Date data
+        +Time horario
+        +Integer duracao
+        +String status
+        +Decimal valor
+        +String modalidade
+        +String observacoes
+    }
+
+    class PlanoTreino {
+        +Long id
+        +String nome
+        +String objetivo
+        +Date dataInicio
+        +Date dataFim
+        +String observacoes
+    }
+
+    class Exercicio {
+        +Long id
+        +String nome
+        +String descricao
+        +String grupoMuscular
+        +Integer series
+        +Integer repeticoes
+        +Decimal carga
+        +Integer intervaloDescanso
+        +String videoReferenciaUrl
+    }
+
+    class Pagamento {
+        +Long id
+        +Decimal valor
+        +String metodoPagamento
+        +String statusPagamento
+        +DateTime dataPagamento
+    }
+
+    class Avaliacao {
+        +Long id
+        +Integer nota
+        +String comentario
+        +DateTime dataAvaliacao
+    }
+
+    Usuario <|-- Cliente
+    Usuario <|-- Profissional
+
+    Profissional "1" --> "1..*" Especialidade : possui
+    Profissional "1" --> "0..*" Portfolio : possui
+    Profissional "1" --> "1" Agenda : possui
+    Agenda "1" --> "0..*" SlotDisponivel : contém
+
+    Cliente "1" --> "0..*" Sessao : solicita
+    Profissional "1" --> "0..*" Sessao : realiza
+    Sessao "1" --> "1" SlotDisponivel : referencia
+
+    Sessao "1" --> "0..1" PlanoTreino : possui
+    PlanoTreino "1" --> "1..*" Exercicio : contém
+
+    Sessao "1" --> "1" Pagamento : gera
+    Sessao "1" --> "0..1" Avaliacao : recebe
+```
 
 ---
+## Antigo diagrama
 
-## Classe Profissional
+<img width="781" height="564" alt="diagrama de classes drawio" src="https://github.com/user-attachments/assets/5745f138-10b1-421c-a392-6afa7dd66b09" />
 
-Especialização da classe Usuário que oferece serviços.
+--- 
 
-Atributos:
+## Classes
 
-- especialidade
-- valorSessao
-- descricaoProfissional
+### Usuário
 
----
+Classe base. Representa qualquer pessoa cadastrada no sistema.
 
-## Classe Sessão
+Atributos: id, nome, email, senha, telefone, localizacao, fotoPerfil
 
-Representa uma aula ou atendimento agendado.
+### Cliente
 
-Atributos:
+Especialização de Usuário que contrata serviços.
 
-- idSessao
-- data
-- horario
-- status
-- valor
+Atributos: objetivos, historicoSessoes (derivado de Sessao)
 
----
+### Profissional
 
-## Classe Pagamento
+Especialização de Usuário que oferece serviços.
 
-Representa a transação financeira do serviço.
+Atributos: tipoProfissional (PERSONAL_TRAINER / FISIOTERAPEUTA), registroProfissional (CREF/CREFITO), descricaoProfissional, valorSessao, modalidadeAtendimento (PRESENCIAL / ONLINE / AMBOS)
 
-Atributos:
+### Especialidade
 
-- idPagamento
-- valor
-- metodoPagamento
-- statusPagamento
+Área de atuação do profissional (ex.: musculação, pilates, reabilitação).
 
----
+Atributos: id, nome, descricao
 
-## Classe Avaliação
+### Portfolio
 
-Representa o feedback do cliente após a sessão.
+Item do portfólio do profissional (certificação, foto, caso de sucesso).
 
-Atributos:
+Atributos: id, titulo, descricao, tipo (CERTIFICACAO / FOTO / VIDEO / EXPERIENCIA), midiaUrl, dataPublicacao
 
-- nota
-- comentario
-- dataAvaliacao
+### Agenda
+
+Agenda de disponibilidade e ocupação do profissional para booking.
+
+Atributos: id
+
+### SlotDisponivel
+
+Intervalo de tempo na agenda do profissional.
+
+Atributos: id, dataHoraInicio, dataHoraFim, status (DISPONIVEL / OCUPADO / BLOQUEADO)
+
+### Sessao
+
+Sessão de treinamento ou atendimento agendado.
+
+Atributos: id, data, horario, duracao, status (AGENDADA / CONFIRMADA / REALIZADA / CANCELADA), valor, modalidade, observacoes
+
+### PlanoTreino
+
+Plano de treino elaborado pelo profissional para uma sessão ou período.
+
+Atributos: id, nome, objetivo, dataInicio, dataFim, observacoes
+
+### Exercicio
+
+Exercício incluído em um plano de treino.
+
+Atributos: id, nome, descricao, grupoMuscular, series, repeticoes, carga, intervaloDescanso, videoReferenciaUrl
+
+### Pagamento
+
+Transação financeira associada a uma sessão.
+
+Atributos: id, valor, metodoPagamento (PIX / CARTAO_CREDITO / CARTAO_DEBITO), statusPagamento (PENDENTE / PAGO / ESTORNADO), dataPagamento
+
+### Avaliacao
+
+Feedback do cliente após a realização da sessão.
+
+Atributos: id, nota (1 a 5), comentario, dataAvaliacao
 
 ---
 
 ## Relacionamentos
 
-Cliente solicita Sessão
-
-Profissional realiza Sessão
-
-Sessão gera Pagamento
-
-Sessão recebe Avaliação
-
-<img width="781" height="564" alt="diagrama de classes drawio" src="https://github.com/user-attachments/assets/5745f138-10b1-421c-a392-6afa7dd66b09" />
+| De | Associação | Para | Multiplicidade |
+|---|---|---|---|
+| Profissional | possui | Especialidade | 1 → 1..* |
+| Profissional | possui | Portfolio | 1 → 0..* |
+| Profissional | possui | Agenda | 1 → 1 |
+| Agenda | contém | SlotDisponivel | 1 → 0..* |
+| Cliente | solicita | Sessao | 1 → 0..* |
+| Profissional | realiza | Sessao | 1 → 0..* |
+| Sessao | referencia | SlotDisponivel | 1 → 1 |
+| Sessao | possui | PlanoTreino | 1 → 0..1 |
+| PlanoTreino | contém | Exercicio | 1 → 1..* |
+| Sessao | gera | Pagamento | 1 → 1 |
+| Sessao | recebe | Avaliacao | 1 → 0..1 |

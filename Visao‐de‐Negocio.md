@@ -70,10 +70,45 @@ Esse modelo apresenta baixa organização, pouca transparência e limita a visib
 
 ---
 
+## Personas
+
+### Camila — Cliente em busca de um personal trainer
+
+Camila tem 31 anos, trabalha em período integral e quer retomar a prática de exercícios após um longo período sedentário. Ela não tem indicações de confiança e sente dificuldade em encontrar um profissional qualificado. Suas dores são:
+
+- Não sabe por onde começar a buscar um profissional confiável.
+- Tem receio de contratar alguém sem verificar qualificações ou experiência.
+- Perde tempo trocando mensagens para alinhar horários e valores antes de confirmar qualquer coisa.
+- Já marcou sessões que foram canceladas de última hora sem aviso formal.
+
+---
+
+### Ricardo — Personal trainer autônomo
+
+Ricardo tem 28 anos e atua como personal trainer há quatro anos. Ele depende quase exclusivamente de indicações para conseguir novos alunos e sente que sua presença digital é insuficiente. Suas dores são:
+
+- Dificuldade em atrair clientes fora de sua rede de contatos próxima.
+- Gerencia sua agenda de forma manual, o que gera conflitos de horário com frequência.
+- Não possui histórico organizado das sessões realizadas nem dos pagamentos recebidos.
+- Não tem uma forma estruturada de coletar avaliações que aumentem sua credibilidade.
+
+---
+
+### Fernanda — Paciente em busca de fisioterapia
+
+Fernanda tem 45 anos e precisa de fisioterapia para recuperação pós-cirúrgica. Ela não tem referências de profissionais na sua região e sente insegurança ao tentar contratar alguém por redes sociais. Suas dores são:
+
+- Não consegue comparar profissionais de forma objetiva (preço, especialidade, avaliações).
+- Tem dificuldade em encontrar horários compatíveis com sua rotina sem recorrer a longas trocas de mensagens.
+- Não há registro formal das sessões realizadas para acompanhar sua evolução.
+- Sente falta de transparência sobre os valores cobrados antes de iniciar o tratamento.
+
+---
+
 # 2 Contexto de Negócio e Processos
 
 O sistema proposto está inserido no mercado de serviços de saúde e atividade física, que envolve profissionais autônomos como personal trainers e fisioterapeutas.
-
+    
 Esses profissionais geralmente trabalham de forma independente e dependem de redes sociais ou indicações para conquistar novos clientes.
 
 Ao mesmo tempo, clientes interessados em melhorar sua saúde ou realizar tratamentos enfrentam dificuldades para encontrar profissionais confiáveis e disponíveis em sua região.

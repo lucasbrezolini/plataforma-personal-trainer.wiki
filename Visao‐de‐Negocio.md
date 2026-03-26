@@ -66,7 +66,7 @@ O processo normalmente acontece da seguinte maneira:
 
 6. Após a realização da aula ou atendimento, não há um registro formal do serviço prestado.
 
-Esse modelo apresenta baixa organização, pouca transparência e limita a visibilidade dos profissionais.
+Esse modelo dificulta tanto a visibilidade dos personal trainers, quanto aos clientes de acharem treinadores aos quais gostem.
 
 ---
 
@@ -382,7 +382,7 @@ classDiagram
 ```
 
 ---
-
+    
 ## Classes
 
 ### Usuário
@@ -458,19 +458,3 @@ Feedback do cliente após a realização da sessão.
 Atributos: id, nota (1 a 5), comentario, dataAvaliacao
 
 ---
-
-## Relacionamentos
-
-| De | Associação | Para | Multiplicidade |
-|---|---|---|---|
-| Profissional | possui | Especialidade | 1 → 1..* |
-| Profissional | possui | Portfolio | 1 → 0..* |
-| Profissional | possui | Agenda | 1 → 1 |
-| Agenda | contém | SlotDisponivel | 1 → 0..* |
-| Cliente | solicita | Sessao | 1 → 0..* |
-| Profissional | realiza | Sessao | 1 → 0..* |
-| Sessao | referencia | SlotDisponivel | 1 → 1 |
-| Sessao | possui | PlanoTreino | 1 → 0..1 |
-| PlanoTreino | contém | Exercicio | 1 → 1..* |
-| Sessao | gera | Pagamento | 1 → 1 |
-| Sessao | recebe | Avaliacao | 1 → 0..1 |

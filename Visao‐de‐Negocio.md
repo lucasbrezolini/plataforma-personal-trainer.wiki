@@ -195,7 +195,56 @@ O processo ocorrerá da seguinte forma:
 
 Esse modelo permite maior organização, transparência e confiança na contratação dos serviços.
 
+## Diagrama de Processo atual (versão original)
+
 <img width="792" height="1164" alt="diagramas-projeto drawio" src="https://github.com/user-attachments/assets/61acf3ca-052f-426d-ad6a-0bdcb65c2ef7" />
+
+---
+
+## Diagrama de Processo revisado (Mermaid)
+
+```mermaid
+sequenceDiagram
+    actor Cliente
+    actor Profissional
+    participant Plataforma
+
+    rect rgb(220, 235, 255)
+        Note over Profissional, Plataforma: Cadastro do Profissional
+        Profissional->>Plataforma: Cria perfil (dados pessoais e profissionais)
+        Profissional->>Plataforma: Cadastra especialidades
+        Profissional->>Plataforma: Adiciona itens ao portfólio
+        Profissional->>Plataforma: Define valor da sessão e modalidade
+        Profissional->>Plataforma: Configura agenda (slots disponíveis)
+    end
+
+    rect rgb(220, 255, 230)
+        Note over Cliente, Plataforma: Busca e Contratação
+        Cliente->>Plataforma: Cria conta
+        Cliente->>Plataforma: Busca profissionais (localização, especialidade, avaliações)
+        Plataforma-->>Cliente: Retorna lista de profissionais
+        Cliente->>Plataforma: Visualiza perfil, portfólio e agenda
+        Cliente->>Plataforma: Seleciona slot disponível e solicita sessão
+        Plataforma->>Profissional: Notifica solicitação de agendamento
+        Profissional->>Plataforma: Confirma sessão
+        Plataforma-->>Plataforma: Marca slot como OCUPADO
+        Plataforma-->>Cliente: Notifica confirmação da sessão
+        Plataforma-->>Profissional: Notifica confirmação da sessão
+    end
+
+    rect rgb(255, 245, 220)
+        Note over Cliente, Plataforma: Realização e Acompanhamento
+        Profissional->>Plataforma: Elabora Plano de Treino com exercícios
+        Plataforma-->>Cliente: Disponibiliza plano de treino
+        Note over Cliente, Profissional: Sessão realizada
+        Plataforma-->>Plataforma: Registra sessão no histórico
+        Plataforma->>Cliente: Processa pagamento
+        Cliente-->>Plataforma: Pagamento confirmado
+        Plataforma->>Profissional: Repassa valor da sessão
+        Cliente->>Plataforma: Avalia o profissional (nota e comentário)
+        Plataforma-->>Profissional: Avaliação publicada no perfil
+    end
+```
 
 ---
 
@@ -207,7 +256,7 @@ Esse modelo permite maior organização, transparência e confiança na contrata
 
 ---
 
-## Diagrama revisado (Mermaid)
+## Diagrama revisado 
 
 ```mermaid
 classDiagram
@@ -326,11 +375,6 @@ classDiagram
 ```
 
 ---
-## Antigo diagrama
-
-<img width="781" height="564" alt="diagrama de classes drawio" src="https://github.com/user-attachments/assets/5745f138-10b1-421c-a392-6afa7dd66b09" />
-
---- 
 
 ## Classes
 

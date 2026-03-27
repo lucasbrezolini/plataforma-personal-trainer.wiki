@@ -45,8 +45,10 @@
 | **Nome** | Agendar Sessão de Treinamento |
 | **Ator principal** | Cliente |
 | **Atores secundários** | Profissional, Plataforma |
+| **Ação que aciona** | Cliente visualiza o perfil de um profissional e seleciona um slot disponível na agenda (UC01 — Buscar Profissional) |
 | **Pré-condições** | Cliente autenticado na plataforma; profissional com ao menos um slot disponível na agenda |
 | **Pós-condições** | Sessão criada com status AGENDADA; slot marcado como OCUPADO; ambos os atores notificados |
+| **Risco** | Conflito de agendamento simultâneo entre dois clientes no mesmo slot; profissional não confirmar dentro do prazo e deixar o cliente sem retorno |
 
 **Fluxo principal:**
 
@@ -78,8 +80,10 @@
 | **Nome** | Elaborar Plano de Treino |
 | **Ator principal** | Profissional |
 | **Atores secundários** | Cliente, Plataforma |
+| **Ação que aciona** | Sessão confirmada pelo profissional com status AGENDADA (UC03 — Agendar Sessão de Treinamento) |
 | **Pré-condições** | Profissional autenticado; sessão com status AGENDADA ou CONFIRMADA associada ao cliente |
 | **Pós-condições** | Plano de Treino criado e associado à sessão; cliente notificado e com acesso ao plano |
+| **Risco** | Profissional não elaborar o plano antes da sessão, deixando o cliente sem orientação prévia; plano ser descartado caso a sessão seja cancelada após sua criação |
 
 **Fluxo principal:**
 

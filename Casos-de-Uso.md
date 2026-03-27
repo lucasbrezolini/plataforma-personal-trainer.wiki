@@ -1,5 +1,30 @@
 # Casos de Uso
 
+## Diagrama de Casos de Uso
+
+```mermaid
+graph TB
+    subgraph "Sistema Plataforma Personal Trainer"
+        UC01[Buscar Profissional]
+        UC02[Gerenciar Agenda]
+        UC03[Agendar Sessão]
+        UC04[Elaborar Plano de Treino]
+    end
+    
+    Cliente((Cliente))
+    Profissional((Profissional))
+    
+    Cliente --> UC01
+    Cliente --> UC03
+    
+    Profissional --> UC02
+    Profissional --> UC03
+    Profissional --> UC04
+    
+    UC01 -.-> UC03 : extends
+    UC03 -.-> UC04 : extends
+```
+
 ---
 
 # UC01 — Buscar Profissional

@@ -3,27 +3,26 @@
 ## Diagrama de Casos de Uso
 
 ```mermaid
-C4Context
-    title Diagrama de Casos de Uso - Plataforma Personal Trainer
+graph TB
+    subgraph Sistema["Sistema Plataforma Personal Trainer"]
+        UC01[Buscar Profissional]
+        UC02[Gerenciar Agenda]
+        UC03[Agendar Sessão]
+        UC04[Elaborar Plano de Treino]
+    end
     
-    Person(Cliente, "Cliente")
-    Person(Profissional, "Profissional")
+    Cliente[Cliente]
+    Profissional[Profissional]
     
-    System_Boundary(sistema, "Sistema Plataforma Personal Trainer") {
-        Component(UC01, "UC01: Buscar Profissional")
-        Component(UC02, "UC02: Gerenciar Agenda") 
-        Component(UC03, "UC03: Agendar Sessão")
-        Component(UC04, "UC04: Elaborar Plano de Treino")
-    }
+    Cliente --> UC01
+    Cliente --> UC03
     
-    Rel(Cliente, UC01, "utiliza")
-    Rel(Cliente, UC03, "utiliza")
-    Rel(Profissional, UC02, "utiliza")
-    Rel(Profissional, UC03, "participa")
-    Rel(Profissional, UC04, "utiliza")
+    Profissional --> UC02
+    Profissional --> UC03
+    Profissional --> UC04
     
-    Rel(UC01, UC03, "estende", "dotted")
-    Rel(UC03, UC04, "estende", "dotted")
+    UC01 -.-> UC03
+    UC03 -.-> UC04
 ```
 
 ---

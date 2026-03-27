@@ -11,8 +11,8 @@ graph TB
         UC04[Elaborar Plano de Treino]
     end
     
-    Cliente((Cliente))
-    Profissional((Profissional))
+    Cliente[👤 Cliente]
+    Profissional[🏋️ Profissional]
     
     Cliente --> UC01
     Cliente --> UC03

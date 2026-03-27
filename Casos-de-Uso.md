@@ -4,7 +4,7 @@
 
 ```mermaid
 graph TB
-    subgraph "Sistema Plataforma Personal Trainer"
+    subgraph Sistema["Sistema Plataforma Personal Trainer"]
         UC01[Buscar Profissional]
         UC02[Gerenciar Agenda]
         UC03[Agendar Sessão]
@@ -21,8 +21,8 @@ graph TB
     Profissional --> UC03
     Profissional --> UC04
     
-    UC01 -.-> UC03 : extends
-    UC03 -.-> UC04 : extends
+    UC01 -.-> UC03
+    UC03 -.-> UC04
 ```
 
 ---

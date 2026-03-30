@@ -400,6 +400,7 @@ Atributos: id, nota (1 a 5), comentario, dataAvaliacao
 # 3 Casos de Uso e Requisitos
 
 ## 3.1 Diagrama de Casos de Uso
+<img width="1080" height="904" alt="image" src="https://github.com/user-attachments/assets/3448f40c-f733-4ca5-88a2-28b4fab8d22b" />
 
 
 ---

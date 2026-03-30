@@ -918,8 +918,26 @@ stateDiagram-v2
 ---
 
 ## 3.4 Protótipo
+Link Protótipo: https://www.figma.com/make/kPV4neL5enMEayADwq80Vn/Dating-app-card-stack?t=QKCgD5dFrir13HDa-1&preview-route=%2Flogin%3Ftype%3Dclient
 
-<!-- Inserir protótipo de tela -->
+### 3.4.1 Visão Login
+<img width="456" height="816" alt="image" src="https://github.com/user-attachments/assets/9fc493c7-c5f3-4a99-8631-a55ce1379020" />
+
+### 3.4.2 Tela Inicial 
+<img width="455" height="848" alt="image" src="https://github.com/user-attachments/assets/07211ebb-7a23-4c28-b78a-37edb5432358" />
+
+### 3.4.3 Tela Agendamento de Serviço
+<img width="461" height="830" alt="image" src="https://github.com/user-attachments/assets/74c880a8-95a8-4333-945a-20935d0c6846" />
+<img width="457" height="837" alt="image" src="https://github.com/user-attachments/assets/5ee24bed-fc39-402f-adb9-3c1e21f2f638" />
+
+### 3.4.4 Tela Pagamento
+<img width="466" height="839" alt="image" src="https://github.com/user-attachments/assets/9b039fe5-7136-441b-821a-cd61a3a23412" />
+ 
+### 3.4.5 Tela Sessões Agendadas
+<img width="455" height="853" alt="image" src="https://github.com/user-attachments/assets/2b4707d2-cdea-490f-9f55-2f9ab6811039" />
+
+### 3.4.6 Tela Historico 
+<img width="477" height="850" alt="image" src="https://github.com/user-attachments/assets/9d9ec8a5-d13b-421d-a0ff-dd579f59e171" />
 
 ---
 

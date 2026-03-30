@@ -918,7 +918,8 @@ stateDiagram-v2
 ---
 
 ## 3.4 Protótipo
-Link Protótipo: https://www.figma.com/make/kPV4neL5enMEayADwq80Vn/Dating-app-card-stack?t=QKCgD5dFrir13HDa-1&preview-route=%2Flogin%3Ftype%3Dclient
+Link Protótipo:
+ https://www.figma.com/make/kPV4neL5enMEayADwq80Vn/Dating-app-card-stack?t=QKCgD5dFrir13HDa-1&preview-route=%2Flogin%3Ftype%3Dclient
 
 ### 3.4.1 Visão Login
 <img width="456" height="816" alt="image" src="https://github.com/user-attachments/assets/9fc493c7-c5f3-4a99-8631-a55ce1379020" />

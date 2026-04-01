@@ -407,6 +407,7 @@ Atributos: id, nota (1 a 5), comentario, dataAvaliacao
 > **Nota:** o diagrama acima está sendo revisado conforme o modelo descrito nesta seção.
 
 ### Diagrama de Caso de Uso (novo)
+```plantuml
 @startuml
 
 left to right direction
@@ -457,6 +458,7 @@ UC05 .> UCPP : <<include>>
 UC06 .> UCEP : <<extend>>
 
 @enduml
+```
 
 
 ### Atores

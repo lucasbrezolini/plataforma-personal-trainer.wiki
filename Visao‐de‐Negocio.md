@@ -400,519 +400,255 @@ Atributos: id, nota (1 a 5), comentario, dataAvaliacao
 # 3 Casos de Uso e Requisitos
 
 ## 3.1 Diagrama de Casos de Uso
+
+### Diagrama Caso de Uso (antigo)
 <img width="1080" height="904" alt="image" src="https://github.com/user-attachments/assets/3448f40c-f733-4ca5-88a2-28b4fab8d22b" />
 
+> **Nota:** o diagrama acima está sendo revisado conforme o modelo descrito nesta seção.
+
+### Diagrama de Caso de Uso (novo)
+@startuml
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Cliente\n(Contratante)" as Cliente
+actor "Profissional\n(Contratado)" as Profissional
+actor "Instituição\nFinanceira" as Financeira
+
+rectangle "Plataforma de Contratação de Profissionais de Saúde" {
+
+  usecase "UC01\nCriar Conta" as UC01
+  usecase "UC02\nPublicar Perfil\nProfissional" as UC02
+  usecase "UC03\nConfigurar\nDisponibilidade" as UC03
+  usecase "UC04\nSelecionar\nProfissional" as UC04
+  usecase "UC05\nContratar Sessão" as UC05
+  usecase "UC06\nCancelar Sessão" as UC06
+  usecase "UC07\nElaborar Plano\nde Treino" as UC07
+  usecase "UC08\nAvaliar\nProfissional" as UC08
+
+  usecase "Processar\nPagamento" as UCPP
+  usecase "Estornar\nPagamento" as UCEP
+
+}
+
+' Cliente
+Cliente --> UC01
+Cliente --> UC04
+Cliente --> UC05
+Cliente --> UC06
+Cliente --> UC08
+
+' Profissional
+Profissional --> UC01
+Profissional --> UC02
+Profissional --> UC03
+Profissional --> UC06
+Profissional --> UC07
+
+' Instituição Financeira (secundário)
+UCPP --> Financeira
+UCEP --> Financeira
+
+' Include: UC05 sempre exige pagamento
+UC05 .> UCPP : <<include>>
+
+' Extend: estorno ocorre condicionalmente em UC06
+UC06 .> UCEP : <<extend>>
+
+@enduml
+
+
+### Atores
+
+| Ator | Tipo | Papel no Sistema |
+|---|---|---|
+| Cliente (Contratante) | Primário | Busca, contrata e avalia profissionais de saúde e atividade física |
+| Profissional (Contratado) | Primário | Publica perfil, gerencia disponibilidade e atende clientes na plataforma |
+| Instituição Financeira | Externo | Gateway de pagamento que processa e valida as transações financeiras — viabiliza o pagamento em UC05 (Contratar Sessão) |
+
+### Casos de Uso
+
+| UC | Nome | Ator Principal |
+|---|---|---|
+| UC01 | Criar Conta | Cliente / Profissional |
+| UC02 | Publicar Perfil Profissional | Profissional |
+| UC03 | Configurar Disponibilidade | Profissional |
+| UC04 | Buscar Profissional | Cliente |
+| UC05 | Contratar Sessão | Cliente |
+| UC06 | Cancelar Sessão | Cliente / Profissional |
+| UC07 | Elaborar Plano de Treino | Profissional |
+| UC08 | Avaliar Profissional | Cliente |
 
 ---
 
 ## 3.2 Especificação do Cenário de Caso de Uso
 
-### Tabela 3 - Descrição dos Casos de Uso
+Os quatro casos de uso de negócio selecionados para especificação detalhada são:
+
+| UC | Nome | Formato |
+|---|---|---|
+| UC01 | Criar Conta | Estória de Usuário |
+| UC04 | Buscar Profissional | Estória de Usuário |
+| UC05 | Contratar Sessão | Especificação Detalhada |
+| UC06 | Cancelar Sessão | Especificação Detalhada |
 
 ---
 
-#### UC01 — Criar Conta
+### UC01 — Criar Conta
 
 | Campo | Descrição |
 |---|---|
 | **Identificador** | UC01 |
 | **Nome** | Criar Conta |
-| **Ator principal** | Cliente / Prestador de Serviços |
-| **Atores secundários** | Plataforma |
-| **Ação que aciona** | Usuário acessa a plataforma pela primeira vez e deseja se cadastrar |
-| **Pré-condições** | Usuário não possui cadastro na plataforma |
-| **Pós-condições** | Conta criada e usuário autenticado na plataforma |
-| **Risco** | Cadastro com dados inválidos ou e-mail já existente |
-
-**Fluxo principal:**
-
-1. Usuário acessa a tela de cadastro.
-2. Usuário seleciona o tipo de conta (Cliente ou Prestador de Serviços).
-3. Usuário preenche os dados obrigatórios (nome, e-mail, senha, telefone, localização).
-4. Sistema valida os dados e cria a conta.
-5. Usuário é autenticado e redirecionado para a tela inicial.
+| **Ator principal** | Cliente / Profissional |
+| **Atores secundários** | Serviço de validação de contato (e-mail / SMS) |
+| **Meta do ator** | Registrar-se na plataforma para acessar seus serviços como Contratante ou Contratado |
+| **Ação que aciona** | Usuário seleciona "Criar conta" na tela inicial |
+| **Pré-condições** | Usuário não possui cadastro ativo; usuário tem acesso ao e-mail ou telefone que irá informar |
+| **Pós-condições** | Conta ativa criada; tipo de perfil definido (Contratante ou Contratado); usuário pode acessar a plataforma |
 
 **Estória de Usuário**
 
-Eu como **novo usuário (Cliente ou Prestador de Serviços)**
+*Como **novo usuário** que ainda não possui conta na plataforma,*
+*quero me cadastrar validando meu contato principal, aceitando os termos de uso e informando meus dados de perfil,*
+*para que eu possa, como **Contratante**, buscar e contratar profissionais de saúde e atividade física, ou, como **Contratado**, publicar meu perfil e receber solicitações de sessão.*
 
-Gostaria de criar uma conta na plataforma informando meus dados pessoais
+**Critérios de aceite:**
 
-Para que seja possível acessar os serviços da plataforma
-
-Considero estória atendida se for possível:
-
-1. Selecionar o tipo de conta (cliente ou prestador).
-2. Preencher e submeter o formulário de cadastro com dados válidos.
-3. Receber confirmação de cadastro realizado com sucesso.
-4. Ser redirecionado para a tela inicial autenticado.
-
----
-
-#### UC02 — Login e Autenticação
-
-| Campo | Descrição |
-|---|---|
-| **Identificador** | UC02 |
-| **Nome** | Login e Autenticação |
-| **Ator principal** | Cliente / Prestador de Serviços |
-| **Atores secundários** | Plataforma |
-| **Ação que aciona** | Usuário acessa a plataforma com conta já existente |
-| **Pré-condições** | Usuário possui conta cadastrada na plataforma |
-| **Pós-condições** | Usuário autenticado e com acesso às funcionalidades da plataforma |
-| **Risco** | Credenciais inválidas; tentativas de acesso não autorizado |
-
-**Fluxo principal:**
-
-1. Usuário acessa a tela de login.
-2. Usuário informa e-mail e senha.
-3. Sistema valida as credenciais.
-4. Usuário é autenticado e redirecionado para a tela inicial.
-
-**Estória de Usuário**
-
-Eu como **usuário cadastrado (Camila / Ricardo / Fernanda)**
-
-Gostaria de realizar login na plataforma com meu e-mail e senha
-
-Para que seja possível acessar minha conta e utilizar os serviços
-
-Considero estória atendida se for possível:
-
-1. Informar e-mail e senha e ser autenticado com sucesso.
-2. Ser redirecionado para a tela inicial após o login.
-3. Receber mensagem de erro clara ao informar credenciais inválidas.
+1. O sistema solicita o e-mail ou número de telefone como **primeiro passo** — antes de qualquer outro dado pessoal.
+2. O sistema envia um código de verificação ao contato informado; o usuário deve digitar o código correto para comprovar a posse do contato. O código expira em 15 minutos.
+3. Somente após a validação do contato, o sistema apresenta os **Termos de Uso e Política de Privacidade**. O usuário deve aceitar explicitamente para prosseguir; a recusa encerra o fluxo sem criação de conta.
+4. Após aceitar os termos, o sistema solicita os **dados comuns**: nome completo, senha (mínimo 8 caracteres) e localização.
+5. O sistema solicita ao usuário que selecione o **tipo de perfil**: Contratante ou Contratado.
+6. Se **Contratante**: o sistema solicita opcionalmente os objetivos pessoais (ex.: emagrecimento, reabilitação, condicionamento) e conclui o cadastro.
+7. Se **Contratado**: o sistema solicita adicionalmente tipo de profissional (Personal Trainer ou Fisioterapeuta), número de registro (CREF ou CREFITO), especialidades e modalidade de atendimento (presencial, online ou ambos). O sistema conclui o cadastro direcionando o profissional para completar seu perfil público.
+8. Caso o e-mail ou telefone já esteja cadastrado, o sistema informa o usuário e oferece o link de recuperação de acesso, sem revelar dados da conta existente.
 
 ---
 
-#### UC03 — Realizar Busca por Serviço
-
-| Campo | Descrição |
-|---|---|
-| **Identificador** | UC03 |
-| **Nome** | Realizar Busca por Serviço |
-| **Ator principal** | Cliente |
-| **Atores secundários** | Plataforma |
-| **Ação que aciona** | Cliente autenticado acessa a área de busca da plataforma |
-| **Pré-condições** | Cliente autenticado na plataforma |
-| **Pós-condições** | Cliente visualiza lista de profissionais filtrada com perfil, avaliações e disponibilidade |
-| **Risco** | Resultados irrelevantes por filtros mal definidos; profissional com perfil incompleto aparecer nos resultados |
-
-**Fluxo principal:**
-
-1. Cliente acessa a área de busca da plataforma.
-2. Cliente informa o tipo de serviço desejado (personal trainer ou fisioterapeuta).
-3. Cliente aplica filtros opcionais de especialidade, localização e modalidade.
-4. Sistema retorna lista de profissionais com perfil, avaliações e valor da sessão.
-5. Cliente seleciona um profissional e visualiza seu perfil completo, portfólio e agenda.
-
-**Estória de Usuário**
-
-Eu como **cliente (Camila / Fernanda)**
-
-Gostaria de buscar profissionais por especialidade, localização e nota
-
-Para que seja possível encontrar um profissional qualificado e disponível na minha região
-
-Considero estória atendida se for possível:
-
-1. Aplicar filtros de especialidade, localização e modalidade de atendimento.
-2. Visualizar lista de profissionais com perfil, avaliações e valor da sessão.
-3. Ampliar os critérios de busca quando nenhum resultado for encontrado.
-4. Acessar o perfil completo, portfólio e agenda de um profissional selecionado.
-
----
-
-#### UC04 — Consultar Recomendações de Profissionais
+### UC04 — Buscar Profissional
 
 | Campo | Descrição |
 |---|---|
 | **Identificador** | UC04 |
-| **Nome** | Consultar Recomendações de Profissionais |
-| **Ator principal** | Cliente |
-| **Atores secundários** | Plataforma |
-| **Ação que aciona** | Cliente acessa a tela inicial ou área de recomendações da plataforma |
-| **Pré-condições** | Cliente autenticado na plataforma |
-| **Pós-condições** | Cliente visualiza lista de profissionais recomendados com base em avaliações e relevância |
-| **Risco** | Recomendações pouco personalizadas no início, antes de o sistema acumular histórico do cliente |
-
-**Fluxo principal:**
-
-1. Cliente acessa a área de recomendações da plataforma.
-2. Sistema exibe profissionais com maior avaliação, relevância ou próximos à localização do cliente.
-3. Cliente visualiza o perfil dos profissionais recomendados.
+| **Nome** | Buscar Profissional |
+| **Ator principal** | Cliente (Contratante) |
+| **Atores secundários** | — |
+| **Meta do ator** | Encontrar um profissional qualificado e disponível para contratar uma sessão |
+| **Ação que aciona** | Cliente acessa a área de busca da plataforma |
+| **Pré-condições** | Cliente com conta ativa na plataforma |
+| **Pós-condições** | Cliente identifica profissional adequado e pode iniciar UC05 — Contratar Sessão |
 
 **Estória de Usuário**
 
-Eu como **cliente (Camila / Fernanda)**
+*Como **Cliente** que deseja melhorar sua saúde ou realizar tratamento físico,*
+*quero buscar profissionais filtrando por tipo de serviço, especialidade, localização e avaliação,*
+*para que eu possa selecionar um profissional qualificado e disponível e prosseguir com a contratação de uma sessão.*
 
-Gostaria de visualizar recomendações de profissionais qualificados na plataforma
+**Critérios de aceite:**
 
-Para que seja possível encontrar boas opções sem precisar realizar uma busca manual
-
-Considero estória atendida se for possível:
-
-1. Visualizar profissionais recomendados na tela inicial ou em área dedicada.
-2. Ver perfil, avaliações e especialidades dos profissionais recomendados.
-3. Acessar o perfil completo de um profissional recomendado com um clique.
+1. O sistema oferece os filtros de busca: tipo de serviço (Personal Trainer ou Fisioterapeuta), especialidade, localização (cidade ou raio de distância em km) e modalidade de atendimento (presencial ou online).
+2. Cada resultado exibe: nome, foto de perfil, especialidades, avaliação média (1 a 5), quantidade de sessões realizadas, valor da sessão e modalidade.
+3. Ao selecionar um profissional, o cliente visualiza o perfil completo com portfólio (certificações, fotos, vídeos), registro profissional e agenda de disponibilidade.
+4. Quando nenhum resultado é encontrado com os filtros aplicados, o sistema informa o cliente e sugere ampliar o raio de distância, remover filtros ou explorar modalidade online.
+5. Os resultados são ordenados por relevância (avaliação e volume de sessões realizadas) como padrão; o cliente pode reordenar por menor preço ou maior proximidade.
+6. O cliente pode acionar "Agendar Sessão" diretamente no perfil do profissional, iniciando UC05.
 
 ---
 
-#### UC05 — Contratar Serviço
+### UC05 — Contratar Sessão
 
 | Campo | Descrição |
 |---|---|
 | **Identificador** | UC05 |
-| **Nome** | Contratar Serviço |
-| **Ator principal** | Cliente |
-| **Atores secundários** | Prestador de Serviços, Plataforma |
-| **Ação que aciona** | Cliente visualiza o perfil e disponibilidade de um profissional (UC03) |
-| **Pré-condições** | Cliente autenticado; profissional com ao menos um slot disponível na agenda |
-| **Pós-condições** | Sessão criada com status AGENDADA; slot marcado como OCUPADO; pagamento processado; ambos notificados |
-| **Risco** | Conflito de agendamento simultâneo no mesmo slot; profissional não confirmar dentro do prazo |
+| **Nome** | Contratar Sessão |
+| **Ator principal** | Cliente (Contratante) |
+| **Atores secundários** | Profissional (Contratado), Instituição Financeira |
+| **Meta do ator** | Reservar e confirmar uma sessão com o profissional escolhido, realizando o pagamento de forma segura pela plataforma |
+| **Ação que aciona** | Cliente visualiza perfil de profissional e seleciona "Agendar Sessão" (resultado de UC04) |
+| **Pré-condições** | Cliente autenticado; profissional com ao menos um slot disponível na agenda; cliente com meio de pagamento válido |
+| **Pós-condições** | Sessão com status CONFIRMADA; pagamento com status PAGO; slot marcado como OCUPADO; ambas as partes notificadas |
+| **Risco** | Conflito de agendamento simultâneo no mesmo slot; profissional não confirmar dentro do prazo; pagamento recusado pela Instituição Financeira |
 
 **Fluxo principal:**
 
-1. Cliente seleciona um slot disponível na agenda do profissional.
-2. Cliente confirma a solicitação de agendamento.
-3. Sistema cria a sessão com status AGENDADA e notifica o profissional.
-4. Profissional confirma o agendamento.
-5. Sistema solicita o pagamento ao cliente.
-6. Cliente realiza o pagamento.
-7. Sistema atualiza o slot para OCUPADO e notifica ambas as partes.
+| # | Ação do Ator | Resposta do Sistema |
+|---|---|---|
+| 1 | Cliente seleciona "Agendar Sessão" no perfil do profissional | Sistema exibe a agenda do profissional com slots disponíveis organizados por data |
+| 2 | Cliente seleciona data e horário desejados | Sistema realiza reserva temporária do slot (bloqueio de concorrência por até 10 minutos) e exibe resumo: profissional, data, horário, duração e valor total |
+| 3 | Cliente confirma a solicitação de agendamento | Sistema registra sessão com status AGENDADA e envia notificação ao profissional |
+| 4 | Profissional acessa a solicitação e confirma o atendimento | Sistema atualiza sessão para status AGUARDANDO_PAGAMENTO e solicita ao cliente que realize o pagamento |
+| 5 | Cliente seleciona método de pagamento (PIX, cartão de crédito ou débito) e confirma | Sistema envia a transação à Instituição Financeira com valor, método e identificação da sessão |
+| 6 | Instituição Financeira aprova o pagamento | Sistema registra Pagamento com status PAGO, atualiza sessão para CONFIRMADA, marca slot como OCUPADO e envia notificação com detalhes a ambas as partes |
 
-**Estória de Usuário**
+**Fluxos alternativos:**
 
-Eu como **cliente (Camila / Fernanda)**
-
-Gostaria de contratar uma sessão com um profissional selecionando um horário disponível e realizando o pagamento na plataforma
-
-Para que seja possível confirmar o atendimento de forma organizada e segura
-
-Considero estória atendida se for possível:
-
-1. Selecionar um slot disponível na agenda do profissional.
-2. Confirmar a solicitação de agendamento.
-3. Realizar o pagamento pelo método desejado (PIX, cartão de crédito ou débito).
-4. Receber confirmação da sessão agendada com data, horário e profissional.
+| FA | Situação | Comportamento do Sistema |
+|---|---|---|
+| FA1 | Profissional não responde dentro do prazo | Sistema cancela a solicitação, libera o slot e notifica o cliente com orientação para escolher outro profissional ou horário |
+| FA2 | Profissional recusa o agendamento | Sistema libera o slot e notifica o cliente com o motivo informado pelo profissional |
+| FA3 | Pagamento recusado pela Instituição Financeira | Sistema notifica o cliente e solicita nova forma de pagamento; sessão permanece em AGUARDANDO_PAGAMENTO por tempo limitado antes de ser cancelada |
+| FA4 | Slot ocupado por outro cliente durante a reserva temporária | Sistema informa o conflito ao cliente e retorna à agenda do profissional para nova seleção |
 
 ---
 
-#### UC06 — Gerenciar Agenda de Serviços Contratados
+### UC06 — Cancelar Sessão
 
 | Campo | Descrição |
 |---|---|
 | **Identificador** | UC06 |
-| **Nome** | Gerenciar Agenda de Serviços Contratados |
-| **Ator principal** | Cliente / Prestador de Serviços |
-| **Atores secundários** | Plataforma |
-| **Ação que aciona** | Usuário acessa a área de agenda da plataforma |
-| **Pré-condições** | Usuário autenticado com ao menos uma sessão agendada |
-| **Pós-condições** | Usuário visualiza e gerencia suas sessões agendadas; cancelamentos são registrados e as partes são notificadas |
-| **Risco** | Cancelamentos de última hora sem aviso com antecedência suficiente |
+| **Nome** | Cancelar Sessão |
+| **Ator principal** | Cliente (Contratante) / Profissional (Contratado) |
+| **Atores secundários** | Instituição Financeira (quando estorno é aplicável) |
+| **Meta do ator** | Cancelar uma sessão agendada ou confirmada, liberando o horário e sendo informado sobre as condições de reembolso |
+| **Ação que aciona** | Usuário seleciona uma sessão com status AGENDADA ou CONFIRMADA e aciona "Cancelar Sessão" |
+| **Pré-condições** | Usuário autenticado; existe ao menos uma sessão com status AGENDADA ou CONFIRMADA associada ao usuário |
+| **Pós-condições** | Sessão com status CANCELADA; slot liberado na agenda do profissional; outra parte notificada; estorno processado quando aplicável |
+| **Risco** | Cancelamentos tardios prejudicando o profissional; falha no processamento do estorno pela Instituição Financeira |
 
 **Fluxo principal:**
 
-1. Usuário acessa a área de agenda da plataforma.
-2. Sistema exibe as sessões agendadas com data, horário, profissional/cliente e status.
-3. Usuário seleciona uma sessão para visualizar detalhes ou cancelar.
-4. Ao cancelar, o sistema atualiza o status da sessão para CANCELADA, libera o slot e notifica a outra parte.
-
-**Estória de Usuário**
-
-Eu como **cliente ou prestador de serviços (Camila / Ricardo / Fernanda)**
-
-Gostaria de visualizar e gerenciar minha agenda de sessões agendadas
-
-Para que seja possível acompanhar meus compromissos e cancelar quando necessário
-
-Considero estória atendida se for possível:
-
-1. Visualizar todas as sessões agendadas com data, horário e status.
-2. Cancelar uma sessão agendada.
-3. Receber notificação quando a outra parte cancelar uma sessão.
-
----
-
-#### UC07 — Gerenciar Histórico de Serviços Contratados
-
-| Campo | Descrição |
-|---|---|
-| **Identificador** | UC07 |
-| **Nome** | Gerenciar Histórico de Serviços Contratados |
-| **Ator principal** | Cliente |
-| **Atores secundários** | Plataforma |
-| **Ação que aciona** | Cliente acessa a área de histórico da plataforma |
-| **Pré-condições** | Cliente autenticado com ao menos uma sessão realizada |
-| **Pós-condições** | Cliente visualiza o histórico de sessões realizadas e pode avaliar o profissional |
-| **Risco** | Histórico incompleto caso sessões não sejam marcadas corretamente como REALIZADA |
-
-**Fluxo principal:**
-
-1. Cliente acessa a área de histórico da plataforma.
-2. Sistema exibe a lista de sessões realizadas com data, profissional e plano de treino associado.
-3. Cliente seleciona uma sessão para visualizar os detalhes.
-4. Cliente pode avaliar o profissional da sessão selecionada.
-
-**Estória de Usuário**
-
-Eu como **cliente (Camila / Fernanda)**
-
-Gostaria de visualizar o histórico das minhas sessões realizadas e avaliar os profissionais
-
-Para que seja possível acompanhar minha evolução e contribuir com a reputação da plataforma
-
-Considero estória atendida se for possível:
-
-1. Visualizar lista de sessões realizadas com data, profissional e plano de treino.
-2. Acessar o detalhe de uma sessão passada.
-3. Avaliar o profissional com nota de 1 a 5 e comentário.
-
----
-
-#### UC08 — Gerenciar Perfil Profissional
-
-| Campo | Descrição |
-|---|---|
-| **Identificador** | UC08 |
-| **Nome** | Gerenciar Perfil Profissional |
-| **Ator principal** | Prestador de Serviços |
-| **Atores secundários** | Plataforma |
-| **Ação que aciona** | Profissional acessa a área de perfil da plataforma após cadastro |
-| **Pré-condições** | Profissional autenticado com conta criada na plataforma |
-| **Pós-condições** | Perfil atualizado e visível para clientes na busca |
-| **Risco** | Perfil incompleto reduz a visibilidade do profissional nos resultados de busca |
-
-**Fluxo principal:**
-
-1. Profissional acessa a área de perfil da plataforma.
-2. Profissional preenche ou atualiza seus dados (descrição, tipo, registro profissional, valor da sessão, modalidade).
-3. Profissional configura suas especialidades.
-4. Profissional gerencia seu portfólio (certificações, fotos, vídeos, experiências).
-5. Sistema salva as informações e atualiza o perfil público.
-
-**Estória de Usuário**
-
-Eu como **prestador de serviços (Ricardo)**
-
-Gostaria de criar e manter meu perfil profissional com especialidades, portfólio e informações de atendimento
-
-Para que seja possível ser encontrado por clientes e demonstrar minha qualificação
-
-Considero estória atendida se for possível:
-
-1. Preencher dados profissionais (descrição, registro, valor da sessão, modalidade).
-2. Adicionar e remover especialidades do perfil.
-3. Fazer upload de certificações, fotos e vídeos no portfólio.
-4. Visualizar como o perfil será exibido para os clientes.
-
----
-
-#### UC09 — Gerenciar Agenda de Horários Disponíveis
-
-| Campo | Descrição |
-|---|---|
-| **Identificador** | UC09 |
-| **Nome** | Gerenciar Agenda de Horários Disponíveis |
-| **Ator principal** | Prestador de Serviços |
-| **Atores secundários** | Plataforma |
-| **Ação que aciona** | Profissional acessa a área de agenda da plataforma |
-| **Pré-condições** | Profissional autenticado com perfil criado na plataforma |
-| **Pós-condições** | Slots de disponibilidade criados e visíveis para clientes na busca |
-| **Risco** | Profissional não atualizar a agenda e clientes solicitarem sessões em horários indisponíveis; conflito entre slots |
-
-**Fluxo principal:**
-
-1. Profissional acessa a área de agenda na plataforma.
-2. Profissional cria slots informando data, horário de início e horário de fim.
-3. Sistema valida a ausência de conflitos de horário.
-4. Sistema registra os slots com status DISPONIVEL e os torna visíveis para clientes.
-
-**Estória de Usuário**
-
-Eu como **prestador de serviços (Ricardo)**
-
-Gostaria de configurar minha agenda de horários disponíveis e bloquear horários quando necessário
-
-Para que seja possível receber solicitações de agendamento apenas nos horários em que estou disponível
-
-Considero estória atendida se for possível:
-
-1. Criar slots de disponibilidade com data, horário de início e fim.
-2. Receber alerta ao tentar criar um slot em conflito com outro já existente.
-3. Bloquear horários sem associá-los a uma sessão.
-4. Editar ou remover slots existentes.
-
----
-
-#### UC10 — Gerenciar Serviços Requisitados
-
-| Campo | Descrição |
-|---|---|
-| **Identificador** | UC10 |
-| **Nome** | Gerenciar Serviços Requisitados |
-| **Ator principal** | Prestador de Serviços |
-| **Atores secundários** | Cliente, Plataforma |
-| **Ação que aciona** | Cliente solicita agendamento de sessão com o profissional (UC05) |
-| **Pré-condições** | Profissional autenticado; existe ao menos uma solicitação de agendamento pendente |
-| **Pós-condições** | Agendamento confirmado ou recusado; cliente notificado; slot atualizado |
-| **Risco** | Profissional não responder dentro do prazo, deixando o cliente sem retorno |
-
-**Fluxo principal:**
-
-1. Profissional acessa a área de solicitações da plataforma.
-2. Sistema exibe as solicitações de agendamento pendentes com dados do cliente e horário solicitado.
-3. Profissional confirma ou recusa a solicitação.
-4. Sistema atualiza o status da sessão e notifica o cliente.
-
-**Estória de Usuário**
-
-Eu como **prestador de serviços (Ricardo)**
-
-Gostaria de visualizar, confirmar ou recusar solicitações de agendamento enviadas por clientes
-
-Para que seja possível controlar minha agenda e aceitar apenas os compromissos que posso cumprir
-
-Considero estória atendida se for possível:
-
-1. Visualizar solicitações de agendamento pendentes com dados do cliente e horário.
-2. Confirmar uma solicitação e ter o slot atualizado automaticamente para OCUPADO.
-3. Recusar uma solicitação com notificação ao cliente e liberação do slot.
-4. Receber alerta caso não responda à solicitação dentro do prazo.
-
----
-
-#### UC11 — Elaborar Plano de Treino
-
-| Campo | Descrição |
-|---|---|
-| **Identificador** | UC11 |
-| **Nome** | Elaborar Plano de Treino |
-| **Ator principal** | Prestador de Serviços |
-| **Atores secundários** | Cliente, Plataforma |
-| **Ação que aciona** | Sessão confirmada com status AGENDADA (UC05) |
-| **Pré-condições** | Profissional autenticado; sessão com status AGENDADA associada ao cliente |
-| **Pós-condições** | Plano de treino criado e associado à sessão; cliente notificado e com acesso ao plano |
-| **Risco** | Profissional não elaborar o plano antes da sessão; plano descartado em caso de cancelamento |
-
-**Fluxo principal:**
-
-1. Profissional acessa a sessão agendada na plataforma.
-2. Profissional cria um plano de treino informando nome e objetivo.
-3. Profissional acessa a biblioteca de exercícios e adiciona exercícios ao plano (grupo muscular, séries, repetições, carga, descanso, vídeo de demonstração).
-4. Profissional salva e associa o plano à sessão.
-5. Sistema disponibiliza o plano para o cliente e o notifica.
-
-**Estória de Usuário**
-
-Eu como **prestador de serviços (Ricardo)**
-
-Gostaria de elaborar um plano de treino com exercícios detalhados e vídeos de demonstração para uma sessão agendada
-
-Para que seja possível orientar o cliente com antecedência e organizar a sessão de forma estruturada
-
-Considero estória atendida se for possível:
-
-1. Criar um plano de treino associado a uma sessão agendada.
-2. Buscar e adicionar exercícios da biblioteca com grupo muscular, séries, repetições, carga e descanso.
-3. Associar vídeo de demonstração a cada exercício (upload ou URL externa).
-4. Reutilizar um plano existente como base para um novo.
-5. O cliente ser notificado e ter acesso ao plano assim que ele for salvo.
-
----
-
-#### UC12 — Consultar Histórico de Serviços Prestados
-
-| Campo | Descrição |
-|---|---|
-| **Identificador** | UC12 |
-| **Nome** | Consultar Histórico de Serviços Prestados |
-| **Ator principal** | Prestador de Serviços |
-| **Atores secundários** | Plataforma |
-| **Ação que aciona** | Profissional acessa a área de histórico da plataforma |
-| **Pré-condições** | Profissional autenticado com ao menos uma sessão realizada |
-| **Pós-condições** | Profissional visualiza o histórico de sessões realizadas com dados dos clientes e planos de treino |
-| **Risco** | Histórico incompleto caso sessões não sejam marcadas corretamente como REALIZADA |
-
-**Fluxo principal:**
-
-1. Profissional acessa a área de histórico da plataforma.
-2. Sistema exibe a lista de sessões realizadas com data, cliente, valor e avaliação recebida.
-3. Profissional seleciona uma sessão para visualizar os detalhes e o plano de treino utilizado.
-
-**Estória de Usuário**
-
-Eu como **prestador de serviços (Ricardo)**
-
-Gostaria de consultar o histórico de sessões realizadas com cada cliente
-
-Para que seja possível acompanhar minha produção, os planos aplicados e as avaliações recebidas
-
-Considero estória atendida se for possível:
-
-1. Visualizar lista de sessões realizadas com data, cliente e valor.
-2. Acessar o detalhe de uma sessão passada com o plano de treino utilizado.
-3. Visualizar a avaliação recebida do cliente para cada sessão.
+| # | Ação do Ator | Resposta do Sistema |
+|---|---|---|
+| 1 | Usuário acessa a lista de sessões agendadas ou confirmadas | Sistema exibe as sessões com: data, horário, nome da outra parte e status atual |
+| 2 | Usuário seleciona a sessão que deseja cancelar | Sistema exibe a política de cancelamento: prazo para reembolso e eventuais taxas aplicáveis |
+| 3 | Usuário confirma o cancelamento | Sistema atualiza sessão para status CANCELADA e libera o slot na agenda do profissional |
+| 4 | — | Sistema notifica a outra parte (notificação na plataforma e e-mail) informando o cancelamento e o horário liberado |
+| 5 | — | Se o pagamento já foi processado e o cancelamento está dentro do prazo de reembolso, o sistema envia solicitação de estorno à Instituição Financeira |
+| 6 | Instituição Financeira confirma o estorno | Sistema atualiza Pagamento para status ESTORNADO e notifica o cliente confirmando o reembolso |
+
+**Fluxos alternativos:**
+
+| FA | Situação | Comportamento do Sistema |
+|---|---|---|
+| FA1 | Cancelamento fora do prazo de reembolso | Sistema informa que não há reembolso aplicável; sessão é cancelada sem estorno; outra parte é notificada |
+| FA2 | Falha no processamento do estorno | Sistema registra a falha, mantém o pagamento com status ESTORNO_PENDENTE e abre protocolo de suporte para resolução manual |
 
 ---
 
 ## 3.3 Diagrama de Estados
 
-### Sessao
+### Sessão de Treino
 
-A entidade `Sessao` é a central do negócio e possui o ciclo de vida mais rico do sistema.
+A entidade `Sessão` representa o objeto de negócio central da plataforma. Seu ciclo de vida reflete todas as etapas do processo de contratação, da solicitação inicial até a conclusão ou cancelamento do atendimento.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> AGENDADA : Cliente solicita agendamento
+    [*] --> AGENDADA : Cliente solicita agendamento (UC05)
 
-    AGENDADA --> CONFIRMADA : Profissional confirma
-    AGENDADA --> CANCELADA : Cliente cancela antes da confirmação
-    AGENDADA --> CANCELADA : Prazo de confirmação expirado
+    AGENDADA --> AGUARDANDO_PAGAMENTO : Profissional confirma
+    AGENDADA --> CANCELADA : Cliente cancela antes da confirmação (UC06)
+    AGENDADA --> CANCELADA : Prazo de confirmação do profissional expirado
+
+    AGUARDANDO_PAGAMENTO --> CONFIRMADA : Pagamento aprovado pela Instituição Financeira
+    AGUARDANDO_PAGAMENTO --> CANCELADA : Prazo de pagamento expirado
 
     CONFIRMADA --> REALIZADA : Sessão é realizada
-    CONFIRMADA --> CANCELADA : Cliente ou profissional cancela
+    CONFIRMADA --> CANCELADA : Cliente ou Profissional cancela (UC06)
 
     REALIZADA --> [*]
     CANCELADA --> [*]
-```
-
----
-
-### SlotDisponivel
-
-A entidade `SlotDisponivel` controla a disponibilidade da agenda do profissional.
-
-```mermaid
-stateDiagram-v2
-    [*] --> DISPONIVEL : Profissional cria slot
-
-    DISPONIVEL --> OCUPADO : Sessão confirmada pelo profissional
-    DISPONIVEL --> BLOQUEADO : Profissional bloqueia o horário
-
-    OCUPADO --> DISPONIVEL : Sessão cancelada
-
-    BLOQUEADO --> DISPONIVEL : Profissional desbloqueia
-
-    OCUPADO --> [*]
-```
-
----
-
-### Pagamento
-
-A entidade `Pagamento` registra o ciclo financeiro de cada sessão realizada.
-
-```mermaid
-stateDiagram-v2
-    [*] --> PENDENTE : Sessão marcada como REALIZADA
-
-    PENDENTE --> PAGO : Cliente realiza o pagamento
-
-    PAGO --> ESTORNADO : Estorno solicitado e aprovado
-
-    PAGO --> [*]
-    ESTORNADO --> [*]
 ```
 
 ---
@@ -944,64 +680,76 @@ Link Protótipo:
 
 ## 3.5 Requisitos Funcionais
 
-### Tabela 1 - Lista de Requisitos Funcionais
+A tabela abaixo mapeia cada requisito funcional ao respectivo caso de uso do sistema.
 
-| ID | Descrição | Caso de Uso | Prioridade |
+### Tabela 1 — Requisitos Funcionais por Caso de Uso
+
+| ID | Requisito Funcional | Caso de Uso | Prioridade |
 |---|---|---|---|
-| RF01 | O sistema deve permitir que clientes e profissionais criem conta informando nome, e-mail, senha, telefone e localização | UC01 | Alta |
-| RF02 | O sistema deve autenticar usuários por e-mail e senha | UC02 | Alta |
-| RF03 | O cliente deve poder buscar profissionais por tipo de serviço, especialidade, localização e modalidade | UC03 | Alta |
-| RF04 | O sistema deve exibir perfil completo, portfólio, avaliações, valor e disponibilidade do profissional nos resultados de busca | UC03 | Alta |
-| RF05 | O sistema deve sugerir ampliar os critérios de busca quando nenhum resultado for encontrado | UC03 | Média |
-| RF06 | O sistema deve exibir recomendações de profissionais com base em avaliações, relevância e localização do cliente | UC04 | Média |
-| RF07 | O cliente deve poder selecionar um slot disponível na agenda do profissional e solicitar agendamento | UC05 | Alta |
-| RF08 | O sistema deve notificar o profissional ao receber uma solicitação de agendamento | UC05 | Alta |
-| RF09 | O sistema deve processar o pagamento da sessão após confirmação do agendamento | UC05 | Alta |
-| RF10 | O sistema deve suportar os métodos de pagamento PIX, cartão de crédito e cartão de débito | UC05 | Alta |
-| RF11 | O sistema deve suportar estorno de pagamentos | UC05 | Alta |
-| RF12 | O sistema deve repassar o valor ao profissional após confirmação do pagamento | UC05 | Alta |
-| RF13 | O usuário deve poder visualizar e cancelar sessões agendadas pela área de agenda | UC06 | Alta |
-| RF14 | O sistema deve notificar a outra parte ao ocorrer um cancelamento de sessão | UC06 | Alta |
-| RF15 | O sistema deve liberar o slot na agenda ao cancelar uma sessão | UC06 | Alta |
-| RF16 | O cliente deve poder visualizar o histórico de sessões realizadas com data, profissional e plano de treino | UC07 | Média |
-| RF17 | O cliente deve poder avaliar o profissional com nota de 1 a 5 e comentário após a sessão realizada | UC07 | Média |
-| RF18 | A avaliação deve ser publicada no perfil público do profissional | UC07 | Média |
-| RF19 | O profissional deve poder preencher e atualizar seus dados de perfil (descrição, registro profissional, valor da sessão, modalidade) | UC08 | Alta |
-| RF20 | O profissional deve poder configurar suas especialidades no perfil | UC08 | Alta |
-| RF21 | O profissional deve poder gerenciar seu portfólio com certificações, fotos e vídeos | UC08 | Média |
-| RF22 | O profissional deve poder criar slots de disponibilidade com data, horário de início e fim | UC09 | Alta |
-| RF23 | O sistema deve bloquear a criação de slots com conflito de horário | UC09 | Alta |
-| RF24 | O profissional deve poder criar slots com status BLOQUEADO | UC09 | Média |
-| RF25 | O profissional deve poder editar e remover slots existentes | UC09 | Média |
-| RF26 | O profissional deve poder visualizar, confirmar e recusar solicitações de agendamento pendentes | UC10 | Alta |
-| RF27 | O sistema deve cancelar a solicitação e liberar o slot caso o profissional não responda dentro do prazo | UC10 | Alta |
-| RF28 | O profissional deve poder criar um plano de treino associado a uma sessão agendada | UC11 | Alta |
-| RF29 | O profissional deve poder adicionar exercícios ao plano com grupo muscular, séries, repetições, carga, descanso e vídeo de demonstração | UC11 | Alta |
-| RF30 | O sistema deve disponibilizar o plano de treino para o cliente e notificá-lo assim que for salvo | UC11 | Alta |
-| RF31 | O sistema deve permitir duplicar um plano de treino existente para reutilização | UC11 | Média |
-| RF32 | O profissional deve poder associar vídeo de demonstração a cada exercício via upload ou URL externa | UC11 | Alta |
-| RF33 | O profissional deve poder visualizar o histórico de sessões realizadas com dados dos clientes, planos aplicados e avaliações recebidas | UC12 | Média |
+| RF01 | O sistema solicita e-mail ou telefone como primeiro passo do cadastro, antes de qualquer dado pessoal | UC01 | Alta |
+| RF02 | O sistema envia código de verificação ao contato informado e valida a posse do contato; código expira em 15 minutos | UC01 | Alta |
+| RF03 | O sistema exibe Termos de Uso e Política de Privacidade e registra o aceite explícito antes de prosseguir com o cadastro | UC01 | Alta |
+| RF04 | O sistema permite criar perfil do tipo Contratante com campos: nome, senha, localização e objetivos pessoais | UC01 | Alta |
+| RF05 | O sistema permite criar perfil do tipo Contratado com campos adicionais: tipo de profissional, registro (CREF/CREFITO), especialidades e modalidade de atendimento | UC01 | Alta |
+| RF06 | O sistema impede cadastro com e-mail ou telefone já registrado e redireciona para recuperação de acesso sem expor dados da conta existente | UC01 | Alta |
+| RF07 | O profissional pode preencher e atualizar dados do perfil público: descrição, registro profissional, valor da sessão e modalidade | UC02 | Alta |
+| RF08 | O profissional pode adicionar e remover especialidades do perfil | UC02 | Alta |
+| RF09 | O profissional pode gerenciar portfólio com certificações, fotos e vídeos (upload ou URL externa validada) | UC02 | Média |
+| RF10 | O profissional pode criar slots de disponibilidade informando data, horário de início e fim | UC03 | Alta |
+| RF11 | O sistema bloqueia criação de slots com conflito de horário e alerta o profissional | UC03 | Alta |
+| RF12 | O profissional pode marcar slots como BLOQUEADO e editar ou remover slots existentes | UC03 | Média |
+| RF13 | O sistema oferece filtros de busca por: tipo de serviço, especialidade, localização (cidade ou raio em km) e modalidade de atendimento | UC04 | Alta |
+| RF14 | Os resultados de busca exibem: nome, foto, especialidades, avaliação média, quantidade de sessões realizadas, valor e modalidade | UC04 | Alta |
+| RF15 | Ao selecionar um profissional, o sistema exibe perfil completo com portfólio e agenda de disponibilidade | UC04 | Alta |
+| RF16 | Quando nenhum resultado é encontrado, o sistema informa o cliente e sugere ampliar raio, remover filtros ou explorar modalidade online | UC04 | Média |
+| RF17 | O sistema ordena resultados por relevância (avaliação e volume de sessões) por padrão, com opção de reordenar por preço ou proximidade | UC04 | Média |
+| RF18 | O sistema exibe a agenda do profissional com slots disponíveis organizados por data ao iniciar o agendamento | UC05 | Alta |
+| RF19 | O sistema realiza reserva temporária do slot selecionado (bloqueio de concorrência por até 10 minutos) para evitar conflito de agendamento simultâneo | UC05 | Alta |
+| RF20 | O sistema registra a sessão com status AGENDADA e notifica o profissional ao confirmar a solicitação | UC05 | Alta |
+| RF21 | O sistema permite ao profissional confirmar ou recusar solicitações de agendamento pendentes | UC05 | Alta |
+| RF22 | O sistema solicita pagamento ao cliente após confirmação do profissional | UC05 | Alta |
+| RF23 | O sistema suporta os métodos de pagamento: PIX, cartão de crédito e cartão de débito | UC05 | Alta |
+| RF24 | O sistema integra-se à Instituição Financeira (gateway externo) para processamento das transações; dados de cartão não são armazenados pela plataforma | UC05 | Alta |
+| RF25 | O sistema atualiza sessão para CONFIRMADA, slot para OCUPADO e registra pagamento como PAGO após aprovação da Instituição Financeira | UC05 | Alta |
+| RF26 | O sistema notifica ambas as partes com detalhes da sessão após conclusão do agendamento | UC05 | Alta |
+| RF27 | O sistema cancela automaticamente a solicitação, libera o slot e notifica o cliente se o profissional não responder dentro do prazo | UC05 | Alta |
+| RF28 | O sistema lista sessões com status AGENDADA ou CONFIRMADA para o usuário autenticado | UC06 | Alta |
+| RF29 | O sistema exibe a política de cancelamento (prazo e condições de reembolso) antes de confirmar o cancelamento | UC06 | Alta |
+| RF30 | O sistema atualiza sessão para CANCELADA e libera o slot na agenda do profissional ao confirmar o cancelamento | UC06 | Alta |
+| RF31 | O sistema notifica a outra parte (notificação na plataforma e e-mail) ao ocorrer um cancelamento | UC06 | Alta |
+| RF32 | O sistema solicita estorno à Instituição Financeira quando o pagamento foi processado e o cancelamento está dentro do prazo de reembolso | UC06 | Alta |
+| RF33 | O sistema registra o pagamento como ESTORNADO após confirmação do estorno e notifica o cliente | UC06 | Alta |
+| RF34 | O profissional pode criar plano de treino associado à sessão, com exercícios detalhados: grupo muscular, séries, repetições, carga, descanso e vídeo de demonstração | UC07 | Alta |
+| RF35 | O sistema disponibiliza o plano de treino ao cliente e o notifica assim que for salvo pelo profissional | UC07 | Alta |
+| RF36 | O cliente pode avaliar o profissional com nota de 1 a 5 e comentário após sessão realizada | UC08 | Média |
+| RF37 | A avaliação é publicada no perfil público do profissional e impacta sua posição nos resultados de busca | UC08 | Média |
 
 ---
 
 ## 3.6 Requisitos Não Funcionais
 
-### Tabela 2 - Lista de Requisitos Não Funcionais
+**Nota sobre PCI-DSS:** A norma PCI-DSS (Payment Card Industry Data Security Standard) regula o processamento e armazenamento de dados de cartão de pagamento. A plataforma **não armazena dados de cartão** — essa responsabilidade é da **Instituição Financeira** (gateway externo). O RNF da plataforma é integrar-se exclusivamente a um gateway certificado PCI-DSS; a certificação PCI-DSS em si é requisito do Ator Instituição Financeira, não do sistema.
 
-| ID | Descrição | Categoria | Prioridade |
-|---|---|---|---|
-| RNF01 | A busca de profissionais deve retornar resultados em até 2 segundos | Desempenho | Alta |
-| RNF02 | Notificações de confirmação e cancelamento devem ser entregues com latência máxima de 5 segundos | Desempenho | Alta |
-| RNF03 | Senhas devem ser armazenadas com hash seguro (ex.: bcrypt) | Segurança | Alta |
-| RNF04 | Transações de pagamento devem seguir os padrões PCI-DSS | Segurança | Alta |
-| RNF05 | O sistema deve estar em conformidade com a LGPD no tratamento de dados pessoais | Segurança | Alta |
-| RNF06 | Toda comunicação entre cliente e servidor deve ser criptografada via HTTPS/TLS | Segurança | Alta |
-| RNF07 | A interface deve ser responsiva, com suporte a dispositivos móveis e desktop | Usabilidade | Alta |
-| RNF08 | O fluxo de contratação de serviço não deve exigir mais de 4 passos do cliente | Usabilidade | Média |
-| RNF09 | O sistema deve ter disponibilidade mínima de 99,9% | Disponibilidade | Alta |
-| RNF10 | Vídeos enviados por upload devem ter tamanho máximo definido e suportar os formatos MP4 e MOV | Armazenamento | Alta |
-| RNF11 | Vídeos devem ser armazenados em serviço de object storage externo (ex.: AWS S3, Google Cloud Storage) e não no servidor da aplicação | Armazenamento | Alta |
-| RNF12 | A reprodução de vídeos deve ser feita via streaming, sem necessidade de download completo pelo cliente | Desempenho | Alta |
-| RNF13 | URLs externas de vídeos devem ser validadas antes de salvar para evitar links inválidos | Confiabilidade | Média |
-| RNF14 | A arquitetura deve permitir o crescimento da base de usuários sem necessidade de redesign (escalabilidade horizontal) | Escalabilidade | Alta |
-| RNF15 | O sistema deve ser modular o suficiente para incorporar novos tipos de profissionais sem grandes refatorações | Manutenibilidade | Média |
+### Tabela 2 — Requisitos Não Funcionais por Caso de Uso
+
+| ID | Requisito Não Funcional | Categoria | Caso(s) de Uso | Prioridade |
+|---|---|---|---|---|
+| RNF01 | A busca de profissionais deve retornar resultados em até 2 segundos | Desempenho | UC04 | Alta |
+| RNF02 | A reserva temporária de slot deve expirar automaticamente em no máximo 10 minutos sem confirmação de pagamento | Desempenho | UC05 | Alta |
+| RNF03 | O processamento da transação de pagamento deve ser concluído em até 5 segundos após o envio à Instituição Financeira | Desempenho | UC05 | Alta |
+| RNF04 | Notificações de confirmação e cancelamento devem ser entregues com latência máxima de 5 segundos | Desempenho | UC05, UC06 | Alta |
+| RNF05 | O código de verificação de contato deve expirar em no máximo 15 minutos | Segurança | UC01 | Alta |
+| RNF06 | Senhas devem ser armazenadas com hash seguro (bcrypt, custo mínimo 10) | Segurança | UC01 | Alta |
+| RNF07 | Toda comunicação entre cliente e servidor deve ser criptografada via HTTPS/TLS | Segurança | Todos | Alta |
+| RNF08 | A plataforma deve integrar-se exclusivamente a gateways de pagamento certificados PCI-DSS e não armazenar dados de cartão | Segurança | UC05 | Alta |
+| RNF09 | O sistema deve estar em conformidade com a LGPD: coleta de dados pessoais condicionada ao aceite explícito de termos; dados devem poder ser excluídos sob solicitação do titular | Segurança / Legal | UC01, Todos | Alta |
+| RNF10 | A interface deve ser responsiva com suporte a dispositivos móveis e desktop | Usabilidade | Todos | Alta |
+| RNF11 | O fluxo de contratação (UC05) não deve exigir mais de 5 interações do cliente da seleção do slot até a confirmação do pagamento | Usabilidade | UC05 | Média |
+| RNF12 | O fluxo de criação de conta (UC01) deve ser segmentado em etapas claras: validação de contato → aceite de termos → dados de cadastro → tipo de perfil | Usabilidade | UC01 | Média |
+| RNF13 | O sistema deve ter disponibilidade mínima de 99,9% (downtime máximo de ~8,7 horas/ano) | Disponibilidade | Todos | Alta |
+| RNF14 | Vídeos enviados por upload devem ter tamanho máximo de 500 MB e suportar os formatos MP4 e MOV | Armazenamento | UC02, UC07 | Alta |
+| RNF15 | Vídeos devem ser armazenados em serviço de object storage externo (ex.: AWS S3, Google Cloud Storage) e não no servidor da aplicação | Armazenamento | UC02, UC07 | Alta |
+| RNF16 | A reprodução de vídeos deve ser feita via streaming, sem necessidade de download completo pelo cliente | Desempenho | UC02, UC07 | Alta |
+| RNF17 | URLs externas de vídeos devem ser validadas antes de salvar para evitar links inválidos ou inacessíveis | Confiabilidade | UC02, UC07 | Média |
+| RNF18 | A arquitetura deve suportar crescimento da base de usuários via escalabilidade horizontal, sem redesign da solução | Escalabilidade | Todos | Alta |
+| RNF19 | O sistema deve ser modular para incorporar novos tipos de profissionais sem grandes refatorações | Manutenibilidade | Todos | Média |

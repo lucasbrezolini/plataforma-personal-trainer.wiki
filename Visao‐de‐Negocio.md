@@ -400,13 +400,7 @@ Atributos: id, nota (1 a 5), comentario, dataAvaliacao
 # 3 Casos de Uso e Requisitos
 
 ## 3.1 Diagrama de Casos de Uso
-
-### Diagrama Caso de Uso (antigo)
-<img width="1080" height="904" alt="image" src="https://github.com/user-attachments/assets/3448f40c-f733-4ca5-88a2-28b4fab8d22b" />
-
-> **Nota:** o diagrama acima está sendo revisado conforme o modelo descrito nesta seção.
-
-### Diagrama de Caso de Uso (novo)
+### Diagrama de Caso de Uso
 
 ![Diagrama de Casos de Uso](https://www.plantuml.com/plantuml/png/RPJFRjGm4CRlVefHBxI78kX_LTMgQ5aaRYiLRhbCdTamgZEEnWugGZmCui23x8jX9ysIMhbiv6--xpUPIRBt8QB6ldN6EDf5Y1wKcsyHQbQoaRsOyCJIeM8B7TedREWX_d04kOpIE386RVGAHsl7994gELvxYOeHq-da2330IsboRjNlE8H4HpUprtvqpyjJvBE4oB7d_T_z7r_99nOKIwmu9FuVZJdSMEhZ4dNdjKMe2QOs0o8BMzAGUy0NHPPq04gar3UIOaTzn704Fuq1w0DP38duTVtkVILhPTI1DxRFQk4wgsJRFpgsgBdFZbqbyxcct5cHEqzqBpjkUaMjv2E7pWi_ikCQQvfIvqNgef87ScGpMfSRNHIHoqgcXIWyK0XfAPFtil1U9M_UhokjgLHOholPE7pqckTsABwIcjA2YUMGkIuoDvLy-8wEbsyzrSqya1oMGXZCs61B4YVoTZitRaBqAak-pTQONyQyERoNBrSuFLsD3xCGBahXiXIkIk4cyL-_oVF3eTEYUhQedY-gLulgTUx-wfkPVIDm7CZsKkz_A_iJa_UMSpD7qZQbDXAjwskw7LO0WTfE2UYP6u9ksh4PQczNC71luUwEnzHgbH6RvqXItm8DJyU3jruJn7gfsGupP0e1jUDq-MUaRKOQ3O0Ckq_N_DVr3m00)
 

@@ -407,58 +407,8 @@ Atributos: id, nota (1 a 5), comentario, dataAvaliacao
 > **Nota:** o diagrama acima está sendo revisado conforme o modelo descrito nesta seção.
 
 ### Diagrama de Caso de Uso (novo)
-```plantuml
-@startuml
 
-left to right direction
-skinparam packageStyle rectangle
-
-actor "Cliente\n(Contratante)" as Cliente
-actor "Profissional\n(Contratado)" as Profissional
-actor "Instituição\nFinanceira" as Financeira
-
-rectangle "Plataforma de Contratação de Profissionais de Saúde" {
-
-  usecase "UC01\nCriar Conta" as UC01
-  usecase "UC02\nPublicar Perfil\nProfissional" as UC02
-  usecase "UC03\nConfigurar\nDisponibilidade" as UC03
-  usecase "UC04\nSelecionar\nProfissional" as UC04
-  usecase "UC05\nContratar Sessão" as UC05
-  usecase "UC06\nCancelar Sessão" as UC06
-  usecase "UC07\nElaborar Plano\nde Treino" as UC07
-  usecase "UC08\nAvaliar\nProfissional" as UC08
-
-  usecase "Processar\nPagamento" as UCPP
-  usecase "Estornar\nPagamento" as UCEP
-
-}
-
-' Cliente
-Cliente --> UC01
-Cliente --> UC04
-Cliente --> UC05
-Cliente --> UC06
-Cliente --> UC08
-
-' Profissional
-Profissional --> UC01
-Profissional --> UC02
-Profissional --> UC03
-Profissional --> UC06
-Profissional --> UC07
-
-' Instituição Financeira (secundário)
-UCPP --> Financeira
-UCEP --> Financeira
-
-' Include: UC05 sempre exige pagamento
-UC05 .> UCPP : <<include>>
-
-' Extend: estorno ocorre condicionalmente em UC06
-UC06 .> UCEP : <<extend>>
-
-@enduml
-```
+![Diagrama de Casos de Uso](*//www.plantuml.com/plantuml/png/RPF1RjD048Rl-nIZNcWFHT0sIHLLKL4m4ZTBWPila_N4ZBgUZNRNg0ZnC8W3xy0rByQkNGUpyYMM__d_RpopsKSVq8MkDShG8K2muBZv4g1cHpgm5UMVM8xei8KZwYTiQ1U-6O9KHcaCAOKwM0SNMyCaWIgvt5e93cCvqDK5e8UNqkWidJsmzv6EPcAlxU2UbiV8H_61GyUdtwTVjf8FB2YQs66V-FUgrFd3OXyJgGVhMeIQO6pJ8w8mxSC-2Jiy_Qdf0huh1T1vqkWZvVFspTjAjexHzOoXPL8prqqbPRSthAEn97VWEDnqbZ5ta-Lk8ztAWPlEeQlaFVkZ5TwpuHfh6bEtMUgkaXqPqWdjvXlTPP559UCI7Ep8-xY8qRl8lCleJJirkJMMCkkgaiBWtheqjq6nbTG4dnond3EhB7DVoRklQ7Z-qsDTJGFHeSdxtemDjYHX99Vbr5ZuO9tC-OfIgHzAlJh_5r-US7szwGyp5-voOP4BorouJ_pfD6hwSkuqgzxCghUpwd9MNQNk_zsJoRs0Iq-wa_hqqx6zKcblAJTnHAt8jO6eJLVJkby1U6gFZe2UkI4uZZjMVUtr1dhk6XuUU4XjDWbHF0UIUWtKduu5gwsB46sbPjtFa2W4r0xJfP-1LWmqwW4HzXWVNMl-0W00)
 
 
 ### Atores

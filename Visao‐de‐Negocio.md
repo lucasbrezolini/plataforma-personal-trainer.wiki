@@ -1,8 +1,8 @@
 # Plataforma Digital para Contratação de Personal Trainers e Fisioterapeutas 
 
-Este documento apresenta o planejamento de um sistema de software voltado para a contratação de profissionais da área de saúde e atividade física, como personal trainers e fisioterapeutas, para a realização de aulas ou sessões particulares.
+Este documento apresenta o planejamento de um sistema de software voltado para a contratação de prestadores de serviço da área de saúde e atividade física, como personal trainers e fisioterapeutas, para a realização de aulas ou sessões particulares.
 
-O objetivo da plataforma é facilitar a conexão entre profissionais qualificados e pessoas interessadas em melhorar sua saúde, condicionamento físico ou realizar tratamentos fisioterapêuticos.
+O objetivo da plataforma é facilitar a conexão entre prestadores de serviço qualificados e pessoas interessadas em melhorar sua saúde, condicionamento físico ou realizar tratamentos fisioterapêuticos.
 
 ---
 
@@ -10,11 +10,11 @@ O objetivo da plataforma é facilitar a conexão entre profissionais qualificado
 
 O objetivo deste projeto é desenvolver o planejamento de uma plataforma digital que permita a contratação de personal trainers e fisioterapeutas para aulas ou atendimentos particulares.
 
-O sistema pretende oferecer um ambiente estruturado onde profissionais possam divulgar seus serviços e clientes possam encontrar especialistas de forma simples, segura e transparente.
+O sistema pretende oferecer um ambiente estruturado onde prestadores de serviço possam divulgar seus serviços e clientes possam encontrar especialistas de forma simples, segura e transparente.
 
-A solução também busca organizar o processo de agendamento de sessões, registro de atendimentos e avaliações dos profissionais, criando um ambiente confiável para ambos os lados.
+A solução também busca organizar o processo de agendamento de sessões, registro de atendimentos e avaliações dos prestadores de serviço, criando um ambiente confiável para ambos os lados.
 
-Além disso, a plataforma pode gerar receita por meio da cobrança de taxas de intermediação entre clientes e profissionais.
+Além disso, a plataforma pode gerar receita por meio da cobrança de taxas de intermediação entre clientes e prestadores de serviço.
 
 ---
 
@@ -22,19 +22,19 @@ Além disso, a plataforma pode gerar receita por meio da cobrança de taxas de i
 
 Nos últimos anos, houve um crescimento significativo na busca por serviços relacionados à saúde, bem-estar e atividade física.
 
-Cada vez mais pessoas procuram profissionais como personal trainers e fisioterapeutas para melhorar sua qualidade de vida, prevenir lesões ou realizar tratamentos físicos.
+Cada vez mais pessoas procuram prestadores de serviço como personal trainers e fisioterapeutas para melhorar sua qualidade de vida, prevenir lesões ou realizar tratamentos físicos.
 
-Apesar desse crescimento, o processo de contratação desses profissionais ainda ocorre de forma pouco estruturada.
+Apesar desse crescimento, o processo de contratação desses prestadores de serviço ainda ocorre de forma pouco estruturada.
 
 Entre os principais problemas encontrados no modelo atual estão:
 
-### Falta de visibilidade profissional
+### Falta de visibilidade prestador de serviço
 
-Muitos profissionais possuem dificuldade em divulgar seus serviços e alcançar novos clientes fora de seu círculo de contatos.
+Muitos prestadores de serviço possuem dificuldade em divulgar seus serviços e alcançar novos clientes fora de seu círculo de contatos.
 
-### Dificuldade de encontrar profissionais confiáveis
+### Dificuldade de encontrar prestadores de serviço confiáveis
 
-Clientes frequentemente não possuem acesso a informações confiáveis sobre a experiência ou qualificação do profissional.
+Clientes frequentemente não possuem acesso a informações confiáveis sobre a experiência ou qualificação do prestador de serviço.
 
 ### Falta de organização de agenda
 
@@ -56,9 +56,9 @@ O processo normalmente acontece da seguinte maneira:
 
 1. O cliente busca recomendações com amigos, familiares ou colegas de academia.
 
-2. O contato inicial com o profissional ocorre por meio de redes sociais ou aplicativos de mensagens.
+2. O contato inicial com o prestador de serviço ocorre por meio de redes sociais ou aplicativos de mensagens.
 
-3. O profissional informa seus serviços, valores e horários disponíveis.
+3. O prestador de serviço informa seus serviços, valores e horários disponíveis.
 
 4. A negociação de datas e horários acontece por mensagens.
 
@@ -74,10 +74,10 @@ Esse modelo dificulta tanto a visibilidade dos personal trainers, quanto aos cli
 
 ### Camila — Cliente em busca de um personal trainer
 
-Camila tem 31 anos, trabalha em período integral e quer retomar a prática de exercícios após um longo período sedentário. Ela não tem indicações de confiança e sente dificuldade em encontrar um profissional qualificado.
+Camila tem 31 anos, trabalha em período integral e quer retomar a prática de exercícios após um longo período sedentário. Ela não tem indicações de confiança e sente dificuldade em encontrar um prestador de serviço qualificado.
 
 **Dores:**
-- Não sabe por onde começar a buscar um profissional confiável.
+- Não sabe por onde começar a buscar um prestador de serviço confiável.
 - Tem receio de contratar alguém sem verificar qualificações ou experiência.
 - Perde tempo trocando mensagens para alinhar horários e valores antes de confirmar qualquer coisa.
 - Já marcou sessões que foram canceladas de última hora sem aviso formal.
@@ -87,7 +87,7 @@ Camila tem 31 anos, trabalha em período integral e quer retomar a prática de e
 1. Sente a necessidade de contratar um personal trainer.
 2. Pergunta a amigos, familiares e colegas de academia por indicações.
 3. Busca perfis no Instagram e TikTok sem critério objetivo de qualificação.
-4. Envia mensagem no WhatsApp ou Direct para dois ou três profissionais.
+4. Envia mensagem no WhatsApp ou Direct para dois ou três prestadores de serviço.
 5. Aguarda retorno — pode demorar horas ou não receber resposta.
 6. Negocia valores e horários por mensagens, sem formalização.
 7. Combina o primeiro treino sem contrato ou confirmação formal.
@@ -122,10 +122,10 @@ Ricardo tem 28 anos e atua como personal trainer há quatro anos. Ele depende qu
 
 ### Fernanda — Paciente em busca de fisioterapia
 
-Fernanda tem 45 anos e precisa de fisioterapia para recuperação pós-cirúrgica. Ela não tem referências de profissionais na sua região e sente insegurança ao tentar contratar alguém por redes sociais.
+Fernanda tem 45 anos e precisa de fisioterapia para recuperação pós-cirúrgica. Ela não tem referências de prestadores de serviço na sua região e sente insegurança ao tentar contratar alguém por redes sociais.
 
 **Dores:**
-- Não consegue comparar profissionais de forma objetiva (preço, especialidade, avaliações).
+- Não consegue comparar prestadores de serviço de forma objetiva (preço, especialidade, avaliações).
 - Tem dificuldade em encontrar horários compatíveis com sua rotina sem longas trocas de mensagens.
 - Não há registro formal das sessões realizadas para acompanhar sua evolução.
 - Sente falta de transparência sobre os valores cobrados antes de iniciar o tratamento.
@@ -134,29 +134,29 @@ Fernanda tem 45 anos e precisa de fisioterapia para recuperação pós-cirúrgic
 
 1. Recebe alta hospitalar com orientação para iniciar fisioterapia.
 2. Pede indicações ao médico e a conhecidos.
-3. Busca clínicas e profissionais autônomos no Google Maps e grupos de WhatsApp.
+3. Busca clínicas e prestadores de serviço autônomos no Google Maps e grupos de WhatsApp.
 4. Liga ou envia mensagem para verificar disponibilidade e especialidade.
-5. Agenda uma sessão sem clareza sobre o currículo do profissional.
+5. Agenda uma sessão sem clareza sobre o currículo do prestador de serviço.
 6. Vai ao atendimento sem saber com exatidão o valor cobrado.
 7. Não tem acesso ao histórico de sessões anteriores nem ao plano de tratamento.
-8. Avalia o profissional de forma verbal ou por grupos de WhatsApp, sem canal formal.
+8. Avalia o prestador de serviço de forma verbal ou por grupos de WhatsApp, sem canal formal.
 
 ---
 
 # 2 Contexto de Negócio e Processos
 
-O sistema proposto está inserido no mercado de serviços de saúde e atividade física, que envolve profissionais autônomos como personal trainers e fisioterapeutas.
+O sistema proposto está inserido no mercado de serviços de saúde e atividade física, que envolve prestadores de serviço autônomos como personal trainers e fisioterapeutas.
     
-Esses profissionais geralmente trabalham de forma independente e dependem de redes sociais ou indicações para conquistar novos clientes.
+Esses prestadores de serviço geralmente trabalham de forma independente e dependem de redes sociais ou indicações para conquistar novos clientes.
 
-Ao mesmo tempo, clientes interessados em melhorar sua saúde ou realizar tratamentos enfrentam dificuldades para encontrar profissionais confiáveis e disponíveis em sua região.
+Ao mesmo tempo, clientes interessados em melhorar sua saúde ou realizar tratamentos enfrentam dificuldades para encontrar prestadores de serviço confiáveis e disponíveis em sua região.
 
-A plataforma proposta busca resolver esse problema criando um ambiente digital onde profissionais possam divulgar seus serviços e clientes possam contratar atendimentos de forma organizada.
+A plataforma proposta busca resolver esse problema criando um ambiente digital onde prestadores de serviço possam divulgar seus serviços e clientes possam contratar atendimentos de forma organizada.
 
-O sistema atuará como um intermediador entre profissionais e clientes, oferecendo ferramentas para:
+O sistema atuará como um intermediador entre prestadores de serviço e clientes, oferecendo ferramentas para:
 
-- criação de perfil profissional
-- busca por profissionais
+- criação de perfil prestador de serviço
+- busca por prestadores de serviço
 - agendamento de sessões
 - registro de pagamentos
 - avaliação dos serviços prestados
@@ -169,29 +169,29 @@ No modelo proposto, a plataforma funcionará como um marketplace digital para se
 
 O processo ocorrerá da seguinte forma:
 
-**Cadastro do profissional:**
+**Cadastro do prestador de serviço:**
 
-1. O profissional cria um perfil na plataforma.
-2. O profissional cadastra suas especialidades (ex.: musculação, reabilitação, pilates).
-3. O profissional monta seu portfólio com experiências, certificações e fotos.
-4. O profissional define o valor da sessão e a modalidade de atendimento (presencial ou online).
-5. O profissional configura sua agenda de disponibilidade, informando os slots de horário livres para booking.
+1. O prestador de serviço cria um perfil na plataforma.
+2. O prestador de serviço cadastra suas especialidades (ex.: musculação, reabilitação, pilates).
+3. O prestador de serviço monta seu portfólio com experiências, certificações e fotos.
+4. O prestador de serviço define o valor da sessão e a modalidade de atendimento (presencial ou online).
+5. O prestador de serviço configura sua agenda de disponibilidade, informando os slots de horário livres para booking.
 
 **Contratação pelo cliente:**
 
 6. O cliente cria uma conta na plataforma.
-7. O cliente busca profissionais utilizando filtros como localização, especialidade e avaliações.
-8. O cliente visualiza o perfil, portfólio e disponibilidade do profissional.
+7. O cliente busca prestadores de serviço utilizando filtros como localização, especialidade e avaliações.
+8. O cliente visualiza o perfil, portfólio e disponibilidade do prestador de serviço.
 9. O cliente seleciona um slot disponível na agenda e solicita o agendamento de uma sessão de treinamento.
-10. O profissional recebe a solicitação e confirma o horário — o slot é marcado como ocupado.
+10. O prestador de serviço recebe a solicitação e confirma o horário — o slot é marcado como ocupado.
 11. O sistema registra a sessão agendada e notifica ambas as partes.
 
 **Realização e acompanhamento:**
 
-12. O profissional elabora ou atualiza o plano de treino do cliente, definindo os exercícios da sessão.
-13. A sessão é realizada e registrada no histórico do cliente e do profissional.
+12. O prestador de serviço elabora ou atualiza o plano de treino do cliente, definindo os exercícios da sessão.
+13. A sessão é realizada e registrada no histórico do cliente e do prestador de serviço.
 14. O sistema processa o pagamento da sessão.
-15. Após a sessão, o cliente pode avaliar o profissional com nota e comentário.
+15. Após a sessão, o cliente pode avaliar o prestador de serviço com nota e comentário.
 
 Esse modelo permite maior organização, transparência e confiança na contratação dos serviços.
 
@@ -335,33 +335,33 @@ Especialização de Usuário que contrata serviços.
 
 Atributos: objetivos, historicoSessoes (derivado de Sessao)
 
-### Profissional
+### Prestador de Serviço
 
 Especialização de Usuário que oferece serviços.
 
-Atributos: tipoProfissional (PERSONAL_TRAINER / FISIOTERAPEUTA), registroProfissional (CREF/CREFITO), descricaoProfissional, valorSessao, modalidadeAtendimento (PRESENCIAL / ONLINE / AMBOS)
+Atributos: tipoPrestador de Serviço (PERSONAL_TRAINER / FISIOTERAPEUTA), registroPrestador de Serviço (CREF/CREFITO), descricaoPrestador de Serviço, valorSessao, modalidadeAtendimento (PRESENCIAL / ONLINE / AMBOS)
 
 ### Especialidade
 
-Área de atuação do profissional (ex.: musculação, pilates, reabilitação).
+Área de atuação do prestador de serviço (ex.: musculação, pilates, reabilitação).
 
 Atributos: id, nome, descricao
 
 ### Portfolio
 
-Item do portfólio do profissional (certificação, foto, caso de sucesso).
+Item do portfólio do prestador de serviço (certificação, foto, caso de sucesso).
 
 Atributos: id, titulo, descricao, tipo (CERTIFICACAO / FOTO / VIDEO / EXPERIENCIA), midiaUrl, dataPublicacao
 
 ### Agenda
 
-Agenda de disponibilidade e ocupação do profissional para booking.
+Agenda de disponibilidade e ocupação do prestador de serviço para booking.
 
 Atributos: id
 
 ### SlotDisponivel
 
-Intervalo de tempo na agenda do profissional.
+Intervalo de tempo na agenda do prestador de serviço.
 
 Atributos: id, dataHoraInicio, dataHoraFim, status (DISPONIVEL / OCUPADO / BLOQUEADO)
 
@@ -373,7 +373,7 @@ Atributos: id, data, horario, duracao, status (AGENDADA / CONFIRMADA / REALIZADA
 
 ### PlanoTreino
 
-Plano de treino elaborado pelo profissional para uma sessão ou período.
+Plano de treino elaborado pelo prestador de serviço para uma sessão ou período.
 
 Atributos: id, nome, objetivo, dataInicio, dataFim, observacoes
 
@@ -415,22 +415,22 @@ Atributos: id, nota (1 a 5), comentario, dataAvaliacao
 
 | Ator | Tipo | Papel no Sistema |
 |---|---|---|
-| Cliente (Contratante) | Primário | Busca, contrata e avalia profissionais de saúde e atividade física |
-| Profissional (Contratado) | Primário | Publica perfil, gerencia disponibilidade e atende clientes na plataforma |
+| Cliente (Contratante) | Primário | Busca, contrata e avalia prestadores de serviço de saúde e atividade física |
+| Prestador de Serviço (Contratado) | Primário | Publica perfil, gerencia disponibilidade e atende clientes na plataforma |
 | Instituição Financeira | Externo | Gateway de pagamento que processa e valida as transações financeiras — viabiliza o pagamento em UC05 (Contratar Sessão) |
 
 ### Casos de Uso
 
 | UC | Nome | Ator Principal |
 |---|---|---|
-| UC01 | Criar Conta | Cliente / Profissional |
-| UC02 | Publicar Perfil Profissional | Profissional |
-| UC03 | Configurar Disponibilidade | Profissional |
-| UC04 | Buscar Profissional | Cliente |
+| UC01 | Criar Conta | Cliente / Prestador de Serviço |
+| UC02 | Publicar Perfil do Prestador de Serviço | Prestador de Serviço |
+| UC03 | Configurar Disponibilidade | Prestador de Serviço |
+| UC04 | Buscar Prestador de Serviço | Cliente |
 | UC05 | Contratar Sessão | Cliente |
-| UC06 | Cancelar Sessão | Cliente / Profissional |
-| UC07 | Elaborar Plano de Treino | Profissional |
-| UC08 | Avaliar Profissional | Cliente |
+| UC06 | Cancelar Sessão | Cliente / Prestador de Serviço |
+| UC07 | Elaborar Plano de Treino | Prestador de Serviço |
+| UC08 | Avaliar Prestador de Serviço | Cliente |
 
 ---
 
@@ -441,7 +441,7 @@ Os quatro casos de uso de negócio selecionados para especificação detalhada s
 | UC | Nome | Formato |
 |---|---|---|
 | UC01 | Criar Conta | Estória de Usuário |
-| UC04 | Buscar Profissional | Estória de Usuário |
+| UC04 | Buscar Prestador de Serviço | Estória de Usuário |
 | UC05 | Contratar Sessão | Especificação Detalhada |
 | UC06 | Cancelar Sessão | Especificação Detalhada |
 
@@ -453,7 +453,7 @@ Os quatro casos de uso de negócio selecionados para especificação detalhada s
 |---|---|
 | **Identificador** | UC01 |
 | **Nome** | Criar Conta |
-| **Ator principal** | Cliente / Profissional |
+| **Ator principal** | Cliente / Prestador de Serviço |
 | **Atores secundários** | Serviço de validação de contato (e-mail / SMS) |
 | **Meta do ator** | Registrar-se na plataforma para acessar seus serviços como Contratante ou Contratado |
 | **Ação que aciona** | Usuário seleciona "Criar conta" na tela inicial |
@@ -464,7 +464,7 @@ Os quatro casos de uso de negócio selecionados para especificação detalhada s
 
 *Como **novo usuário** que ainda não possui conta na plataforma,*
 *quero me cadastrar validando meu contato principal, aceitando os termos de uso e informando meus dados de perfil,*
-*para que eu possa, como **Contratante**, buscar e contratar profissionais de saúde e atividade física, ou, como **Contratado**, publicar meu perfil e receber solicitações de sessão.*
+*para que eu possa, como **Contratante**, buscar e contratar prestadores de serviço de saúde e atividade física, ou, como **Contratado**, publicar meu perfil e receber solicitações de sessão.*
 
 **Critérios de aceite:**
 
@@ -474,38 +474,38 @@ Os quatro casos de uso de negócio selecionados para especificação detalhada s
 4. Após aceitar os termos, o sistema solicita os **dados comuns**: nome completo, senha (mínimo 8 caracteres) e localização.
 5. O sistema solicita ao usuário que selecione o **tipo de perfil**: Contratante ou Contratado.
 6. Se **Contratante**: o sistema solicita opcionalmente os objetivos pessoais (ex.: emagrecimento, reabilitação, condicionamento) e conclui o cadastro.
-7. Se **Contratado**: o sistema solicita adicionalmente tipo de profissional (Personal Trainer ou Fisioterapeuta), número de registro (CREF ou CREFITO), especialidades e modalidade de atendimento (presencial, online ou ambos). O sistema conclui o cadastro direcionando o profissional para completar seu perfil público.
+7. Se **Contratado**: o sistema solicita adicionalmente tipo de prestador de serviço (Personal Trainer ou Fisioterapeuta), número de registro (CREF ou CREFITO), especialidades e modalidade de atendimento (presencial, online ou ambos). O sistema conclui o cadastro direcionando o prestador de serviço para completar seu perfil público.
 8. Caso o e-mail ou telefone já esteja cadastrado, o sistema informa o usuário e oferece o link de recuperação de acesso, sem revelar dados da conta existente.
 
 ---
 
-### UC04 — Buscar Profissional
+### UC04 — Buscar Prestador de Serviço
 
 | Campo | Descrição |
 |---|---|
 | **Identificador** | UC04 |
-| **Nome** | Buscar Profissional |
+| **Nome** | Buscar Prestador de Serviço |
 | **Ator principal** | Cliente (Contratante) |
 | **Atores secundários** | — |
-| **Meta do ator** | Encontrar um profissional qualificado e disponível para contratar uma sessão |
+| **Meta do ator** | Encontrar um prestador de serviço qualificado e disponível para contratar uma sessão |
 | **Ação que aciona** | Cliente acessa a área de busca da plataforma |
 | **Pré-condições** | Cliente com conta ativa na plataforma |
-| **Pós-condições** | Cliente identifica profissional adequado e pode iniciar UC05 — Contratar Sessão |
+| **Pós-condições** | Cliente identifica prestador de serviço adequado e pode iniciar UC05 — Contratar Sessão |
 
 **Estória de Usuário**
 
 *Como **Cliente** que deseja melhorar sua saúde ou realizar tratamento físico,*
-*quero buscar profissionais filtrando por tipo de serviço, especialidade, localização e avaliação,*
-*para que eu possa selecionar um profissional qualificado e disponível e prosseguir com a contratação de uma sessão.*
+*quero buscar prestadores de serviço filtrando por tipo de serviço, especialidade, localização e avaliação,*
+*para que eu possa selecionar um prestador de serviço qualificado e disponível e prosseguir com a contratação de uma sessão.*
 
 **Critérios de aceite:**
 
 1. O sistema oferece os filtros de busca: tipo de serviço (Personal Trainer ou Fisioterapeuta), especialidade, localização (cidade ou raio de distância em km) e modalidade de atendimento (presencial ou online).
 2. Cada resultado exibe: nome, foto de perfil, especialidades, avaliação média (1 a 5), quantidade de sessões realizadas, valor da sessão e modalidade.
-3. Ao selecionar um profissional, o cliente visualiza o perfil completo com portfólio (certificações, fotos, vídeos), registro profissional e agenda de disponibilidade.
+3. Ao selecionar um prestador de serviço, o cliente visualiza o perfil completo com portfólio (certificações, fotos, vídeos), registro prestador de serviço e agenda de disponibilidade.
 4. Quando nenhum resultado é encontrado com os filtros aplicados, o sistema informa o cliente e sugere ampliar o raio de distância, remover filtros ou explorar modalidade online.
 5. Os resultados são ordenados por relevância (avaliação e volume de sessões realizadas) como padrão; o cliente pode reordenar por menor preço ou maior proximidade.
-6. O cliente pode acionar "Agendar Sessão" diretamente no perfil do profissional, iniciando UC05.
+6. O cliente pode acionar "Agendar Sessão" diretamente no perfil do prestador de serviço, iniciando UC05.
 
 ---
 
@@ -516,21 +516,21 @@ Os quatro casos de uso de negócio selecionados para especificação detalhada s
 | **Identificador** | UC05 |
 | **Nome** | Contratar Sessão |
 | **Ator principal** | Cliente (Contratante) |
-| **Atores secundários** | Profissional (Contratado), Instituição Financeira |
-| **Meta do ator** | Reservar e confirmar uma sessão com o profissional escolhido, realizando o pagamento de forma segura pela plataforma |
-| **Ação que aciona** | Cliente visualiza perfil de profissional e seleciona "Agendar Sessão" (resultado de UC04) |
-| **Pré-condições** | Cliente autenticado; profissional com ao menos um slot disponível na agenda; cliente com meio de pagamento válido |
+| **Atores secundários** | Prestador de Serviço (Contratado), Instituição Financeira |
+| **Meta do ator** | Reservar e confirmar uma sessão com o prestador de serviço escolhido, realizando o pagamento de forma segura pela plataforma |
+| **Ação que aciona** | Cliente visualiza perfil de prestador de serviço e seleciona "Agendar Sessão" (resultado de UC04) |
+| **Pré-condições** | Cliente autenticado; prestador de serviço com ao menos um slot disponível na agenda; cliente com meio de pagamento válido |
 | **Pós-condições** | Sessão com status CONFIRMADA; pagamento com status PAGO; slot marcado como OCUPADO; ambas as partes notificadas |
-| **Risco** | Conflito de agendamento simultâneo no mesmo slot; profissional não confirmar dentro do prazo; pagamento recusado pela Instituição Financeira |
+| **Risco** | Conflito de agendamento simultâneo no mesmo slot; prestador de serviço não confirmar dentro do prazo; pagamento recusado pela Instituição Financeira |
 
 **Fluxo principal:**
 
 | # | Ação do Ator | Resposta do Sistema |
 |---|---|---|
-| 1 | Cliente seleciona "Agendar Sessão" no perfil do profissional | Sistema exibe a agenda do profissional com slots disponíveis organizados por data |
-| 2 | Cliente seleciona data e horário desejados | Sistema realiza reserva temporária do slot (bloqueio de concorrência por até 10 minutos) e exibe resumo: profissional, data, horário, duração e valor total |
-| 3 | Cliente confirma a solicitação de agendamento | Sistema registra sessão com status AGENDADA e envia notificação ao profissional |
-| 4 | Profissional acessa a solicitação e confirma o atendimento | Sistema atualiza sessão para status AGUARDANDO_PAGAMENTO e solicita ao cliente que realize o pagamento |
+| 1 | Cliente seleciona "Agendar Sessão" no perfil do prestador de serviço | Sistema exibe a agenda do prestador de serviço com slots disponíveis organizados por data |
+| 2 | Cliente seleciona data e horário desejados | Sistema realiza reserva temporária do slot (bloqueio de concorrência por até 10 minutos) e exibe resumo: prestador de serviço, data, horário, duração e valor total |
+| 3 | Cliente confirma a solicitação de agendamento | Sistema registra sessão com status AGENDADA e envia notificação ao prestador de serviço |
+| 4 | Prestador de Serviço acessa a solicitação e confirma o atendimento | Sistema atualiza sessão para status AGUARDANDO_PAGAMENTO e solicita ao cliente que realize o pagamento |
 | 5 | Cliente seleciona método de pagamento (PIX, cartão de crédito ou débito) e confirma | Sistema envia a transação à Instituição Financeira com valor, método e identificação da sessão |
 | 6 | Instituição Financeira aprova o pagamento | Sistema registra Pagamento com status PAGO, atualiza sessão para CONFIRMADA, marca slot como OCUPADO e envia notificação com detalhes a ambas as partes |
 
@@ -538,10 +538,10 @@ Os quatro casos de uso de negócio selecionados para especificação detalhada s
 
 | FA | Situação | Comportamento do Sistema |
 |---|---|---|
-| FA1 | Profissional não responde dentro do prazo | Sistema cancela a solicitação, libera o slot e notifica o cliente com orientação para escolher outro profissional ou horário |
-| FA2 | Profissional recusa o agendamento | Sistema libera o slot e notifica o cliente com o motivo informado pelo profissional |
+| FA1 | Prestador de Serviço não responde dentro do prazo | Sistema cancela a solicitação, libera o slot e notifica o cliente com orientação para escolher outro prestador de serviço ou horário |
+| FA2 | Prestador de Serviço recusa o agendamento | Sistema libera o slot e notifica o cliente com o motivo informado pelo prestador de serviço |
 | FA3 | Pagamento recusado pela Instituição Financeira | Sistema notifica o cliente e solicita nova forma de pagamento; sessão permanece em AGUARDANDO_PAGAMENTO por tempo limitado antes de ser cancelada |
-| FA4 | Slot ocupado por outro cliente durante a reserva temporária | Sistema informa o conflito ao cliente e retorna à agenda do profissional para nova seleção |
+| FA4 | Slot ocupado por outro cliente durante a reserva temporária | Sistema informa o conflito ao cliente e retorna à agenda do prestador de serviço para nova seleção |
 
 ---
 
@@ -551,13 +551,13 @@ Os quatro casos de uso de negócio selecionados para especificação detalhada s
 |---|---|
 | **Identificador** | UC06 |
 | **Nome** | Cancelar Sessão |
-| **Ator principal** | Cliente (Contratante) / Profissional (Contratado) |
+| **Ator principal** | Cliente (Contratante) / Prestador de Serviço (Contratado) |
 | **Atores secundários** | Instituição Financeira (quando estorno é aplicável) |
 | **Meta do ator** | Cancelar uma sessão agendada ou confirmada, liberando o horário e sendo informado sobre as condições de reembolso |
 | **Ação que aciona** | Usuário seleciona uma sessão com status AGENDADA ou CONFIRMADA e aciona "Cancelar Sessão" |
 | **Pré-condições** | Usuário autenticado; existe ao menos uma sessão com status AGENDADA ou CONFIRMADA associada ao usuário |
-| **Pós-condições** | Sessão com status CANCELADA; slot liberado na agenda do profissional; outra parte notificada; estorno processado quando aplicável |
-| **Risco** | Cancelamentos tardios prejudicando o profissional; falha no processamento do estorno pela Instituição Financeira |
+| **Pós-condições** | Sessão com status CANCELADA; slot liberado na agenda do prestador de serviço; outra parte notificada; estorno processado quando aplicável |
+| **Risco** | Cancelamentos tardios prejudicando o prestador de serviço; falha no processamento do estorno pela Instituição Financeira |
 
 **Fluxo principal:**
 
@@ -565,7 +565,7 @@ Os quatro casos de uso de negócio selecionados para especificação detalhada s
 |---|---|---|
 | 1 | Usuário acessa a lista de sessões agendadas ou confirmadas | Sistema exibe as sessões com: data, horário, nome da outra parte e status atual |
 | 2 | Usuário seleciona a sessão que deseja cancelar | Sistema exibe a política de cancelamento: prazo para reembolso e eventuais taxas aplicáveis |
-| 3 | Usuário confirma o cancelamento | Sistema atualiza sessão para status CANCELADA e libera o slot na agenda do profissional |
+| 3 | Usuário confirma o cancelamento | Sistema atualiza sessão para status CANCELADA e libera o slot na agenda do prestador de serviço |
 | 4 | — | Sistema notifica a outra parte (notificação na plataforma e e-mail) informando o cancelamento e o horário liberado |
 | 5 | — | Se o pagamento já foi processado e o cancelamento está dentro do prazo de reembolso, o sistema envia solicitação de estorno à Instituição Financeira |
 | 6 | Instituição Financeira confirma o estorno | Sistema atualiza Pagamento para status ESTORNADO e notifica o cliente confirmando o reembolso |
@@ -589,15 +589,15 @@ A entidade `Sessão` representa o objeto de negócio central da plataforma. Seu 
 stateDiagram-v2
     [*] --> AGENDADA : Cliente solicita agendamento (UC05)
 
-    AGENDADA --> AGUARDANDO_PAGAMENTO : Profissional confirma
+    AGENDADA --> AGUARDANDO_PAGAMENTO : Prestador de Serviço confirma
     AGENDADA --> CANCELADA : Cliente cancela antes da confirmação (UC06)
-    AGENDADA --> CANCELADA : Prazo de confirmação do profissional expirado
+    AGENDADA --> CANCELADA : Prazo de confirmação do prestador de serviço expirado
 
     AGUARDANDO_PAGAMENTO --> CONFIRMADA : Pagamento aprovado pela Instituição Financeira
     AGUARDANDO_PAGAMENTO --> CANCELADA : Prazo de pagamento expirado
 
     CONFIRMADA --> REALIZADA : Sessão é realizada
-    CONFIRMADA --> CANCELADA : Cliente ou Profissional cancela (UC06)
+    CONFIRMADA --> CANCELADA : Cliente ou Prestador de Serviço cancela (UC06)
 
     REALIZADA --> [*]
     CANCELADA --> [*]
@@ -642,39 +642,39 @@ A tabela abaixo mapeia cada requisito funcional ao respectivo caso de uso do sis
 | RF02 | O sistema envia código de verificação ao contato informado e valida a posse do contato; código expira em 15 minutos | UC01 | Alta |
 | RF03 | O sistema exibe Termos de Uso e Política de Privacidade e registra o aceite explícito antes de prosseguir com o cadastro | UC01 | Alta |
 | RF04 | O sistema permite criar perfil do tipo Contratante com campos: nome, senha, localização e objetivos pessoais | UC01 | Alta |
-| RF05 | O sistema permite criar perfil do tipo Contratado com campos adicionais: tipo de profissional, registro (CREF/CREFITO), especialidades e modalidade de atendimento | UC01 | Alta |
+| RF05 | O sistema permite criar perfil do tipo Contratado com campos adicionais: tipo de prestador de serviço, registro (CREF/CREFITO), especialidades e modalidade de atendimento | UC01 | Alta |
 | RF06 | O sistema impede cadastro com e-mail ou telefone já registrado e redireciona para recuperação de acesso sem expor dados da conta existente | UC01 | Alta |
-| RF07 | O profissional pode preencher e atualizar dados do perfil público: descrição, registro profissional, valor da sessão e modalidade | UC02 | Alta |
-| RF08 | O profissional pode adicionar e remover especialidades do perfil | UC02 | Alta |
-| RF09 | O profissional pode gerenciar portfólio com certificações, fotos e vídeos (upload ou URL externa validada) | UC02 | Média |
-| RF10 | O profissional pode criar slots de disponibilidade informando data, horário de início e fim | UC03 | Alta |
-| RF11 | O sistema bloqueia criação de slots com conflito de horário e alerta o profissional | UC03 | Alta |
-| RF12 | O profissional pode marcar slots como BLOQUEADO e editar ou remover slots existentes | UC03 | Média |
+| RF07 | O prestador de serviço pode preencher e atualizar dados do perfil público: descrição, registro prestador de serviço, valor da sessão e modalidade | UC02 | Alta |
+| RF08 | O prestador de serviço pode adicionar e remover especialidades do perfil | UC02 | Alta |
+| RF09 | O prestador de serviço pode gerenciar portfólio com certificações, fotos e vídeos (upload ou URL externa validada) | UC02 | Média |
+| RF10 | O prestador de serviço pode criar slots de disponibilidade informando data, horário de início e fim | UC03 | Alta |
+| RF11 | O sistema bloqueia criação de slots com conflito de horário e alerta o prestador de serviço | UC03 | Alta |
+| RF12 | O prestador de serviço pode marcar slots como BLOQUEADO e editar ou remover slots existentes | UC03 | Média |
 | RF13 | O sistema oferece filtros de busca por: tipo de serviço, especialidade, localização (cidade ou raio em km) e modalidade de atendimento | UC04 | Alta |
 | RF14 | Os resultados de busca exibem: nome, foto, especialidades, avaliação média, quantidade de sessões realizadas, valor e modalidade | UC04 | Alta |
-| RF15 | Ao selecionar um profissional, o sistema exibe perfil completo com portfólio e agenda de disponibilidade | UC04 | Alta |
+| RF15 | Ao selecionar um prestador de serviço, o sistema exibe perfil completo com portfólio e agenda de disponibilidade | UC04 | Alta |
 | RF16 | Quando nenhum resultado é encontrado, o sistema informa o cliente e sugere ampliar raio, remover filtros ou explorar modalidade online | UC04 | Média |
 | RF17 | O sistema ordena resultados por relevância (avaliação e volume de sessões) por padrão, com opção de reordenar por preço ou proximidade | UC04 | Média |
-| RF18 | O sistema exibe a agenda do profissional com slots disponíveis organizados por data ao iniciar o agendamento | UC05 | Alta |
+| RF18 | O sistema exibe a agenda do prestador de serviço com slots disponíveis organizados por data ao iniciar o agendamento | UC05 | Alta |
 | RF19 | O sistema realiza reserva temporária do slot selecionado (bloqueio de concorrência por até 10 minutos) para evitar conflito de agendamento simultâneo | UC05 | Alta |
-| RF20 | O sistema registra a sessão com status AGENDADA e notifica o profissional ao confirmar a solicitação | UC05 | Alta |
-| RF21 | O sistema permite ao profissional confirmar ou recusar solicitações de agendamento pendentes | UC05 | Alta |
-| RF22 | O sistema solicita pagamento ao cliente após confirmação do profissional | UC05 | Alta |
+| RF20 | O sistema registra a sessão com status AGENDADA e notifica o prestador de serviço ao confirmar a solicitação | UC05 | Alta |
+| RF21 | O sistema permite ao prestador de serviço confirmar ou recusar solicitações de agendamento pendentes | UC05 | Alta |
+| RF22 | O sistema solicita pagamento ao cliente após confirmação do prestador de serviço | UC05 | Alta |
 | RF23 | O sistema suporta os métodos de pagamento: PIX, cartão de crédito e cartão de débito | UC05 | Alta |
 | RF24 | O sistema integra-se à Instituição Financeira (gateway externo) para processamento das transações; dados de cartão não são armazenados pela plataforma | UC05 | Alta |
 | RF25 | O sistema atualiza sessão para CONFIRMADA, slot para OCUPADO e registra pagamento como PAGO após aprovação da Instituição Financeira | UC05 | Alta |
 | RF26 | O sistema notifica ambas as partes com detalhes da sessão após conclusão do agendamento | UC05 | Alta |
-| RF27 | O sistema cancela automaticamente a solicitação, libera o slot e notifica o cliente se o profissional não responder dentro do prazo | UC05 | Alta |
+| RF27 | O sistema cancela automaticamente a solicitação, libera o slot e notifica o cliente se o prestador de serviço não responder dentro do prazo | UC05 | Alta |
 | RF28 | O sistema lista sessões com status AGENDADA ou CONFIRMADA para o usuário autenticado | UC06 | Alta |
 | RF29 | O sistema exibe a política de cancelamento (prazo e condições de reembolso) antes de confirmar o cancelamento | UC06 | Alta |
-| RF30 | O sistema atualiza sessão para CANCELADA e libera o slot na agenda do profissional ao confirmar o cancelamento | UC06 | Alta |
+| RF30 | O sistema atualiza sessão para CANCELADA e libera o slot na agenda do prestador de serviço ao confirmar o cancelamento | UC06 | Alta |
 | RF31 | O sistema notifica a outra parte (notificação na plataforma e e-mail) ao ocorrer um cancelamento | UC06 | Alta |
 | RF32 | O sistema solicita estorno à Instituição Financeira quando o pagamento foi processado e o cancelamento está dentro do prazo de reembolso | UC06 | Alta |
 | RF33 | O sistema registra o pagamento como ESTORNADO após confirmação do estorno e notifica o cliente | UC06 | Alta |
-| RF34 | O profissional pode criar plano de treino associado à sessão, com exercícios detalhados: grupo muscular, séries, repetições, carga, descanso e vídeo de demonstração | UC07 | Alta |
-| RF35 | O sistema disponibiliza o plano de treino ao cliente e o notifica assim que for salvo pelo profissional | UC07 | Alta |
-| RF36 | O cliente pode avaliar o profissional com nota de 1 a 5 e comentário após sessão realizada | UC08 | Média |
-| RF37 | A avaliação é publicada no perfil público do profissional e impacta sua posição nos resultados de busca | UC08 | Média |
+| RF34 | O prestador de serviço pode criar plano de treino associado à sessão, com exercícios detalhados: grupo muscular, séries, repetições, carga, descanso e vídeo de demonstração | UC07 | Alta |
+| RF35 | O sistema disponibiliza o plano de treino ao cliente e o notifica assim que for salvo pelo prestador de serviço | UC07 | Alta |
+| RF36 | O cliente pode avaliar o prestador de serviço com nota de 1 a 5 e comentário após sessão realizada | UC08 | Média |
+| RF37 | A avaliação é publicada no perfil público do prestador de serviço e impacta sua posição nos resultados de busca | UC08 | Média |
 
 ---
 
@@ -686,7 +686,7 @@ A tabela abaixo mapeia cada requisito funcional ao respectivo caso de uso do sis
 
 | ID | Requisito Não Funcional | Categoria | Caso(s) de Uso | Prioridade |
 |---|---|---|---|---|
-| RNF01 | A busca de profissionais deve retornar resultados em até 2 segundos | Desempenho | UC04 | Alta |
+| RNF01 | A busca de prestadores de serviço deve retornar resultados em até 2 segundos | Desempenho | UC04 | Alta |
 | RNF02 | A reserva temporária de slot deve expirar automaticamente em no máximo 10 minutos sem confirmação de pagamento | Desempenho | UC05 | Alta |
 | RNF03 | O processamento da transação de pagamento deve ser concluído em até 5 segundos após o envio à Instituição Financeira | Desempenho | UC05 | Alta |
 | RNF04 | Notificações de confirmação e cancelamento devem ser entregues com latência máxima de 5 segundos | Desempenho | UC05, UC06 | Alta |
@@ -704,4 +704,4 @@ A tabela abaixo mapeia cada requisito funcional ao respectivo caso de uso do sis
 | RNF16 | A reprodução de vídeos deve ser feita via streaming, sem necessidade de download completo pelo cliente | Desempenho | UC02, UC07 | Alta |
 | RNF17 | URLs externas de vídeos devem ser validadas antes de salvar para evitar links inválidos ou inacessíveis | Confiabilidade | UC02, UC07 | Média |
 | RNF18 | A arquitetura deve suportar crescimento da base de usuários via escalabilidade horizontal, sem redesign da solução | Escalabilidade | Todos | Alta |
-| RNF19 | O sistema deve ser modular para incorporar novos tipos de profissionais sem grandes refatorações | Manutenibilidade | Todos | Média |
+| RNF19 | O sistema deve ser modular para incorporar novos tipos de prestadores de serviço sem grandes refatorações | Manutenibilidade | Todos | Média |

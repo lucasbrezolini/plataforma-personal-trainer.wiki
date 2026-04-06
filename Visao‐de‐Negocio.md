@@ -195,7 +195,7 @@ O processo ocorrerá da seguinte forma:
 
 Esse modelo permite maior organização, transparência e confiança na contratação dos serviços.
 
-## Diagrama de Processo atual (original)
+## Diagrama de Processo 
 
 <img width="792" height="1164" alt="diagramas-projeto drawio" src="https://github.com/user-attachments/assets/61acf3ca-052f-426d-ad6a-0bdcb65c2ef7" />
 
@@ -402,7 +402,7 @@ Atributos: id, nota (1 a 5), comentario, dataAvaliacao
 ## 3.1 Diagrama de Casos de Uso
 ### Diagrama de Caso de Uso
 
-![Diagrama de Casos de Uso](https://www.plantuml.com/plantuml/png/RPJFRjGm4CRlVefHBxI78kX_LTMgQ5aaRYiLRhbCdTamgZEEnWugGZmCui23x8jX9ysIMhbiv6--xpUPIRBt8QB6ldN6EDf5Y1wKcsyHQbQoaRsOyCJIeM8B7TedREWX_d04kOpIE386RVGAHsl7994gELvxYOeHq-da2330IsboRjNlE8H4HpUprtvqpyjJvBE4oB7d_T_z7r_99nOKIwmu9FuVZJdSMEhZ4dNdjKMe2QOs0o8BMzAGUy0NHPPq04gar3UIOaTzn704Fuq1w0DP38duTVtkVILhPTI1DxRFQk4wgsJRFpgsgBdFZbqbyxcct5cHEqzqBpjkUaMjv2E7pWi_ikCQQvfIvqNgef87ScGpMfSRNHIHoqgcXIWyK0XfAPFtil1U9M_UhokjgLHOholPE7pqckTsABwIcjA2YUMGkIuoDvLy-8wEbsyzrSqya1oMGXZCs61B4YVoTZitRaBqAak-pTQONyQyERoNBrSuFLsD3xCGBahXiXIkIk4cyL-_oVF3eTEYUhQedY-gLulgTUx-wfkPVIDm7CZsKkz_A_iJa_UMSpD7qZQbDXAjwskw7LO0WTfE2UYP6u9ksh4PQczNC71luUwEnzHgbH6RvqXItm8DJyU3jruJn7gfsGupP0e1jUDq-MUaRKOQ3O0Ckq_N_DVr3m00)
+![Diagrama de Casos de Uso](https://www.plantuml.com/plantuml/png/TLJDRjim3BxhAOXUrXvQRFb7KGGTiWpOBK2wco-CpMH4PIgWv673i8SPTjY3vCKcENNgQDd5XZvzFo95-z47rD3KrXXBsm31WVBkIu2AbSh0Jen_PjcZOWrxB9znH-lmtHAaRPIT9MEm34xXQc6P950XrmidGJ5k1xgv0lJmijKnL-gsx7rqHzkZL-x8xcztaa_Y0uU63tyElrqX7rbGIcB5Ll6wDEPqi9XZe-lMQOrG4NGnhKK2LgG-PS2J8ajS04Mdc1j8SKzDG7y5Fum1Q3oLwAFZvyNRTuKib55RlsDyGZFMe91Lix5SHcBCsN8ij5zNfnjakc5qTxBbNQEeXNnWltV26xPSOKMTQfYfHeMioLAPhFLoq2YJZDkWjY4AQ_8-DgNZZZFk979JV-s_r4b6dHQojBXnckgsAF6kOgUVb5XEcccccHNo_YjQ_j_HPsTNiFHn88vbuWxhE5UTyN9bp4zZtfp6xUKDjxVpunrbm2W7nZamoO5PyZyRqFxYDUaIEhY83Y-YauleDAMVVGgzqOVhsA96giClPNTZKZzQNV_ZYFBbjq1ItGErVNJWIgTAK3gfk1qWMxS5KtqyHth0tRpjBzp3mmEr1lEvCO_ndVuTVm40)
 
 
 ### Atores

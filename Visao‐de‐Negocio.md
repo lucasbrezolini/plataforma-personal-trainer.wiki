@@ -183,15 +183,14 @@ O processo ocorrerá da seguinte forma:
 7. O cliente busca prestadores de serviço utilizando filtros como localização, especialidade e avaliações.
 8. O cliente visualiza o perfil, portfólio e disponibilidade do prestador de serviço.
 9. O cliente seleciona um slot disponível na agenda e solicita o agendamento de uma sessão de treinamento.
-10. O prestador de serviço recebe a solicitação e confirma o horário — o slot é marcado como ocupado.
-11. O sistema registra a sessão agendada e notifica ambas as partes.
+10. O prestador de serviço recebe a solicitação e confirma o atendimento.
+11. O cliente realiza o pagamento da sessão; o sistema confirma o pagamento e marca o slot como ocupado. Ambas as partes são notificadas.
 
 **Realização e acompanhamento:**
 
 12. O prestador de serviço elabora ou atualiza o plano de treino do cliente, definindo os exercícios da sessão.
 13. A sessão é realizada e registrada no histórico do cliente e do prestador de serviço.
-14. O sistema processa o pagamento da sessão.
-15. Após a sessão, o cliente pode avaliar o prestador de serviço com nota e comentário.
+14. Após a sessão, o cliente pode avaliar o prestador de serviço com nota e comentário.
 
 Esse modelo permite maior organização, transparência e confiança na contratação dos serviços.
 
@@ -369,7 +368,7 @@ Atributos: id, dataHoraInicio, dataHoraFim, status (DISPONIVEL / OCUPADO / BLOQU
 
 Sessão de treinamento ou atendimento agendado.
 
-Atributos: id, data, horario, duracao, status (AGENDADA / CONFIRMADA / REALIZADA / CANCELADA), valor, modalidade, observacoes
+Atributos: id, data, horario, duracao, status (AGENDADA / AGUARDANDO_PAGAMENTO / CONFIRMADA / REALIZADA / CANCELADA), valor, modalidade, observacoes
 
 ### PlanoTreino
 
@@ -387,7 +386,7 @@ Atributos: id, nome, descricao, grupoMuscular, series, repeticoes, carga, interv
 
 Transação financeira associada a uma sessão.
 
-Atributos: id, valor, metodoPagamento (PIX / CARTAO_CREDITO / CARTAO_DEBITO), statusPagamento (PENDENTE / PAGO / ESTORNADO), dataPagamento
+Atributos: id, valor, metodoPagamento (PIX / CARTAO_CREDITO / CARTAO_DEBITO), statusPagamento (PENDENTE / PAGO / ESTORNADO / ESTORNO_PENDENTE), dataPagamento
 
 ### Avaliacao
 
@@ -402,7 +401,7 @@ Atributos: id, nota (1 a 5), comentario, dataAvaliacao
 ## 3.1 Diagrama de Casos de Uso
 ### Diagrama de Caso de Uso
 
-![Diagrama de Casos de Uso](https://www.plantuml.com/plantuml/png/RPJFRjGm4CRlVefHBxI78kX_LTMgQ5aaRYiLRhbCdTamgZEEnWugGZmCui23x8jX9ysIMhbiv6--xpUPIRBt8QB6ldN6EDf5Y1wKcsyHQbQoaRsOyCJIeM8B7TedREWX_d04kOpIE386RVGAHsl7994gELvxYOeHq-da2330IsboRjNlE8H4HpUprtvqpyjJvBE4oB7d_T_z7r_99nOKIwmu9FuVZJdSMEhZ4dNdjKMe2QOs0o8BMzAGUy0NHPPq04gar3UIOaTzn704Fuq1w0DP38duTVtkVILhPTI1DxRFQk4wgsJRFpgsgBdFZbqbyxcct5cHEqzqBpjkUaMjv2E7pWi_ikCQQvfIvqNgef87ScGpMfSRNHIHoqgcXIWyK0XfAPFtil1U9M_UhokjgLHOholPE7pqckTsABwIcjA2YUMGkIuoDvLy-8wEbsyzrSqya1oMGXZCs61B4YVoTZitRaBqAak-pTQONyQyERoNBrSuFLsD3xCGBahXiXIkIk4cyL-_oVF3eTEYUhQedY-gLulgTUx-wfkPVIDm7CZsKkz_A_iJa_UMSpD7qZQbDXAjwskw7LO0WTfE2UYP6u9ksh4PQczNC71luUwEnzHgbH6RvqXItm8DJyU3jruJn7gfsGupP0e1jUDq-MUaRKOQ3O0Ckq_N_DVr3m00)
+![Diagrama de Casos de Uso](https://www.plantuml.com/plantuml/png/TLJDRjim3BxhAOXUrXvQRFb7KGGTiWpOBK2wco-CpMH4PIgWv673i8SPTjY3vCKcENNgQDd5XZvzFo95-z47rD3KrXXBsm31WVBkIu2AbSh0Jen_PjcZOWrxB9znH-lmtHAaRPIT9MEm34xXQc6P950XrmidGJ5k1xgv0lJmijKnL-gsx7rqHzkZL-x8xcztaa_Y0uU63tyElrqX7rbGIcB5Ll6wDEPqi9XZe-lMQOrG4NGnhKK2LgG-PS2J8ajS04Mdc1j8SKzDG7y5Fum1Q3oLwAFZvyNRTuKib55RlsDyGZFMe91Lix5SHcBCsN8ij5zNfnjakc5qTxBbNQEeXNnWltV26xPSOKMTQfYfHeMioLAPhFLoq2YJZDkWjY4AQ_8-DgNZZZFk979JV-s_r4b6dHQojBXnckgsAF6kOgUVb5XEcccccHNo_YjQ_j_HPsTNiFHn88vbuWxhE5UTyN9bp4zZtfp6xUKDjxVpunrbm2W7nZamoO5PyZyRqFxYDUaIEhY83Y-YauleDAMVVGgzqOVhsA96giClPNTZKZzQNV_ZYFBbjq1ItGErVNJWIgTAK3gfk1qWMxS5KtqyHth0tRpjBzp3mmEr1lEvCO_ndVuTVm40)
 
 
 ### Atores
@@ -456,9 +455,7 @@ Os quatro casos de uso de negócio selecionados para especificação detalhada s
 
 **Estória de Usuário**
 
-*Como **novo usuário** que ainda não possui conta na plataforma,*
-*quero me cadastrar validando meu contato principal, aceitando os termos de uso e informando meus dados de perfil,*
-*para que eu possa, como **Contratante**, buscar e contratar prestadores de serviço de saúde e atividade física, ou, como **Contratado**, publicar meu perfil e receber solicitações de sessão.*
+*Como **novo usuário**, quero criar uma conta na plataforma, para acessá-la como **Contratante** (buscar e contratar serviços) ou como **Contratado** (publicar perfil e receber sessões).*
 
 **Critérios de aceite:**
 
@@ -488,9 +485,7 @@ Os quatro casos de uso de negócio selecionados para especificação detalhada s
 
 **Estória de Usuário**
 
-*Como **Cliente** que deseja melhorar sua saúde ou realizar tratamento físico,*
-*quero buscar prestadores de serviço filtrando por tipo de serviço, especialidade, localização e avaliação,*
-*para que eu possa selecionar um prestador de serviço qualificado e disponível e prosseguir com a contratação de uma sessão.*
+*Como **Cliente**, quero buscar prestadores de serviço por tipo, especialidade, localização e avaliação, para encontrar um profissional adequado e iniciar a contratação de uma sessão.*
 
 **Critérios de aceite:**
 
@@ -513,7 +508,7 @@ Os quatro casos de uso de negócio selecionados para especificação detalhada s
 | **Atores secundários** | Prestador de Serviço (Contratado), Instituição Financeira |
 | **Meta do ator** | Reservar e confirmar uma sessão com o prestador de serviço escolhido, realizando o pagamento de forma segura pela plataforma |
 | **Ação que aciona** | Cliente visualiza perfil de prestador de serviço e seleciona "Agendar Sessão" (resultado de UC04) |
-| **Pré-condições** | Cliente autenticado; prestador de serviço com ao menos um slot disponível na agenda; cliente com meio de pagamento válido |
+| **Pré-condições** | Cliente autenticado; prestador de serviço com ao menos um slot disponível na agenda |
 | **Pós-condições** | Sessão com status CONFIRMADA; pagamento com status PAGO; slot marcado como OCUPADO; ambas as partes notificadas |
 | **Risco** | Conflito de agendamento simultâneo no mesmo slot; prestador de serviço não confirmar dentro do prazo; pagamento recusado pela Instituição Financeira |
 

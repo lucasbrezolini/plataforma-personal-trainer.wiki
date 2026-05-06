@@ -720,3 +720,499 @@ Para os quatro casos de uso principais especificados na seção 3.2, os diagrama
 
 ![Diagrama de Sequência do Caso de Uso UC06 Cancelar Sessão](https://www.plantuml.com/plantuml/png/fLPFYzi-4BtxKuYSil1R-9rwwA5iS59Qs2PX_vpBH9xi3YYQC1g7TZzzBKjPEx0sJdinakVDcpTlBE6xe21Q7roXf0xDS_d_9tDhIl0M7OXvn120YmAiifXPwGYzuin0C3Qjpw7lFYXfJHROV2KV2KYWHL8NwYB5ZcjVWVmsioTq40inXXQltRwmx5NOcLcMT42ld5ILAUHGafuUe0iLpPQqAP9oMcHebrt4iIuf7DdJ2Lr2EDRt-1PU4ciREfvtHP4TCBTV-fBDPmCsLf0Vv5yXvDVpcw87Qd8613VfZk9KCdAXT88mf-evr234DyL0NiEO6ciOBFjGEmNPikIyrQE2rXT46NuxfYNqLOoKlZG0Vz6EfEjysAg03YsnJ_q2D_hIOhfTWHrPQfjrf6IXx90TtoJVUASeIrHmhnYs80DKavohCatAkTAw3riPyz6otvCSG2uoffkO0daALxe6MeEZDv3yYPMBTRcwNomNqunAcAoxWh6AZhKz7piKa6yi8DJN6kFZjIBYlaslnaQIRHxozG5VA6ZacDzC7YpvFKUYJQq2Mn35DIljoK85SRJWjBjSJ8MHoLHiZW9lSMy4yR1Z5xWmPhXeHz6_1lBBlbccWuvwri6smZOcL-CAFhpk--Tq5PJ5y_m4ZkK_GzMxlCO6Ow8Hc206ZiAdLD0C48zgppnbcc8YckJU1v_rwl5fyx1UB3VHk-lTIrsFI1Yv3Xxow7kDpACAT07D7jmh6C-vsR_rAl4abVzkq-RdThLUhjPFg-lSGb-XjmJlHmoIb2iFsVRCiyJSKVBBLqNoZ0N63zSLnIv_JGxdOSMIiU1TyuX_M7y0)
 
+---
+
+## 4.5 Especificacao Complementar dos Modelos UML de Projeto
+
+Os modelos abaixo complementam os diagramas anteriores sem substitui-los. A especificacao considera os casos de uso, requisitos funcionais, requisitos nao funcionais e classes de dominio ja descritos neste documento.
+
+### 4.5.1 Modelos de Interacao para Realizacao dos Casos de Uso
+
+#### UC01 - Criar Conta
+
+```plantuml
+@startuml
+title UC01 - Criar Conta
+
+actor "Usuario" as Usuario
+boundary "TelaCadastro" as Tela
+control "ContaController" as Controller
+control "ContaService" as ContaService
+control "ValidacaoContatoService" as Validacao
+control "TermoService" as TermoService
+entity "UsuarioRepository" as UsuarioRepository
+entity "Cliente/Profissional" as Perfil
+
+Usuario -> Tela : informa email ou telefone
+Tela -> Controller : iniciarCadastro(contato)
+Controller -> ContaService : solicitarCodigo(contato)
+ContaService -> UsuarioRepository : existeContato(contato)
+UsuarioRepository --> ContaService : contato disponivel
+ContaService -> Validacao : gerarEEnviarCodigo(contato)
+Validacao --> ContaService : codigo enviado
+ContaService --> Controller : aguardando validacao
+Controller --> Tela : solicitar codigo
+
+Usuario -> Tela : informa codigo
+Tela -> Controller : validarCodigo(contato, codigo)
+Controller -> ContaService : validarCodigo(contato, codigo)
+ContaService -> Validacao : verificarCodigo(contato, codigo)
+Validacao --> ContaService : codigo valido
+ContaService -> TermoService : obterTermosVigentes()
+TermoService --> ContaService : termos
+ContaService --> Controller : contato validado
+Controller --> Tela : exibir termos e dados cadastrais
+
+Usuario -> Tela : aceita termos e informa dados
+Tela -> Controller : concluirCadastro(dados, tipoPerfil)
+Controller -> ContaService : criarConta(dados, tipoPerfil)
+ContaService -> Perfil : criar conforme tipoPerfil
+ContaService -> TermoService : registrarAceite(usuario)
+ContaService -> UsuarioRepository : salvar(usuario)
+UsuarioRepository --> ContaService : usuario criado
+ContaService --> Controller : conta criada
+Controller --> Tela : exibir acesso liberado
+
+@enduml
+```
+
+#### UC04 - Buscar Prestador de Servico
+
+```plantuml
+@startuml
+title UC04 - Buscar Prestador de Servico
+
+actor "Cliente" as Cliente
+boundary "TelaBuscaPrestador" as Tela
+control "BuscaController" as Controller
+control "BuscaProfissionalService" as BuscaService
+entity "ProfissionalRepository" as ProfissionalRepository
+entity "AvaliacaoRepository" as AvaliacaoRepository
+entity "AgendaRepository" as AgendaRepository
+
+Cliente -> Tela : informa filtros
+Tela -> Controller : buscarPrestadores(filtros)
+Controller -> BuscaService : buscar(filtros)
+BuscaService -> ProfissionalRepository : consultarPorFiltros(filtros)
+ProfissionalRepository --> BuscaService : profissionais
+BuscaService -> AvaliacaoRepository : obterMedias(profissionais)
+AvaliacaoRepository --> BuscaService : avaliacoes medias
+BuscaService -> AgendaRepository : obterSlotsDisponiveis(profissionais)
+AgendaRepository --> BuscaService : slots disponiveis
+BuscaService -> BuscaService : ordenar por relevancia
+
+alt existem resultados
+    BuscaService --> Controller : resultados
+    Controller --> Tela : exibir profissionais
+else nenhum resultado encontrado
+    BuscaService --> Controller : resultado vazio
+    Controller --> Tela : sugerir ampliar filtros
+end
+
+Cliente -> Tela : seleciona prestador
+Tela -> Controller : obterPerfil(profissionalId)
+Controller -> BuscaService : montarPerfilPublico(profissionalId)
+BuscaService -> ProfissionalRepository : buscarComPortfolioEspecialidades(profissionalId)
+BuscaService -> AgendaRepository : listarSlotsDisponiveis(profissionalId)
+BuscaService --> Controller : perfil publico
+Controller --> Tela : exibir perfil completo
+
+@enduml
+```
+
+#### UC05 - Contratar Sessao
+
+```plantuml
+@startuml
+title UC05 - Contratar Sessao
+
+actor "Cliente" as Cliente
+actor "Prestador de Servico" as Prestador
+participant "Instituicao Financeira" as Gateway
+boundary "TelaAgendamento" as Tela
+control "SessaoController" as Controller
+control "ContratacaoSessaoService" as Contratacao
+control "PagamentoService" as PagamentoService
+control "NotificacaoService" as Notificacao
+entity "AgendaRepository" as AgendaRepository
+entity "SessaoRepository" as SessaoRepository
+entity "PagamentoRepository" as PagamentoRepository
+
+Cliente -> Tela : seleciona slot disponivel
+Tela -> Controller : reservarSlot(slotId)
+Controller -> Contratacao : reservarTemporariamente(clienteId, slotId)
+Contratacao -> AgendaRepository : bloquearSlotTemporariamente(slotId, 10 minutos)
+AgendaRepository --> Contratacao : slot reservado
+Contratacao --> Controller : resumo
+Controller --> Tela : exibir resumo
+
+Cliente -> Tela : confirma solicitacao
+Tela -> Controller : solicitarSessao(reservaId)
+Controller -> Contratacao : criarSolicitacao(reservaId)
+Contratacao -> SessaoRepository : salvar(status=AGENDADA)
+Contratacao -> Notificacao : notificarPrestador(sessao)
+Notificacao -> Prestador : nova solicitacao
+
+Prestador -> Controller : confirmarAtendimento(sessaoId)
+Controller -> Contratacao : confirmarAtendimento(sessaoId)
+Contratacao -> SessaoRepository : atualizarStatus(AGUARDANDO_PAGAMENTO)
+Contratacao -> Notificacao : solicitarPagamento(cliente)
+Notificacao -> Cliente : pagamento pendente
+
+Cliente -> Tela : escolhe metodo de pagamento
+Tela -> Controller : pagarSessao(sessaoId, metodo)
+Controller -> PagamentoService : processarPagamento(sessaoId, metodo)
+PagamentoService -> Gateway : autorizarPagamento(valor, metodo, sessaoId)
+
+alt pagamento aprovado
+    Gateway --> PagamentoService : aprovado
+    PagamentoService -> PagamentoRepository : salvar(status=PAGO)
+    PagamentoService -> SessaoRepository : atualizarStatus(CONFIRMADA)
+    PagamentoService -> AgendaRepository : ocuparSlot(slotId)
+    PagamentoService -> Notificacao : notificarConfirmacao(cliente, prestador)
+else pagamento recusado
+    Gateway --> PagamentoService : recusado
+    PagamentoService -> Notificacao : notificarPagamentoRecusado(cliente)
+end
+
+@enduml
+```
+
+#### UC06 - Cancelar Sessao
+
+```plantuml
+@startuml
+title UC06 - Cancelar Sessao
+
+actor "Usuario" as Usuario
+participant "Instituicao Financeira" as Gateway
+boundary "TelaSessoes" as Tela
+control "SessaoController" as Controller
+control "CancelamentoSessaoService" as Cancelamento
+control "PoliticaCancelamentoService" as Politica
+control "PagamentoService" as PagamentoService
+control "NotificacaoService" as Notificacao
+entity "SessaoRepository" as SessaoRepository
+entity "AgendaRepository" as AgendaRepository
+entity "PagamentoRepository" as PagamentoRepository
+
+Usuario -> Tela : seleciona sessao
+Tela -> Controller : obterPoliticaCancelamento(sessaoId)
+Controller -> Cancelamento : consultarPolitica(sessaoId)
+Cancelamento -> SessaoRepository : buscar(sessaoId)
+SessaoRepository --> Cancelamento : sessao
+Cancelamento -> Politica : avaliar(sessao)
+Politica --> Cancelamento : condicoes de cancelamento
+Cancelamento --> Controller : politica
+Controller --> Tela : exibir politica
+
+Usuario -> Tela : confirma cancelamento
+Tela -> Controller : cancelarSessao(sessaoId, motivo)
+Controller -> Cancelamento : cancelar(sessaoId, usuarioId, motivo)
+Cancelamento -> SessaoRepository : atualizarStatus(CANCELADA)
+Cancelamento -> AgendaRepository : liberarSlot(slotId)
+Cancelamento -> Notificacao : notificarOutraParte(sessao)
+
+alt pagamento pago e reembolso aplicavel
+    Cancelamento -> PagamentoRepository : buscarPorSessao(sessaoId)
+    PagamentoRepository --> Cancelamento : pagamento
+    Cancelamento -> PagamentoService : solicitarEstorno(pagamento)
+    PagamentoService -> Gateway : estornar(transacaoId, valor)
+    alt estorno aprovado
+        Gateway --> PagamentoService : aprovado
+        PagamentoService -> PagamentoRepository : atualizarStatus(ESTORNADO)
+        PagamentoService -> Notificacao : notificarEstorno(cliente)
+    else falha no estorno
+        Gateway --> PagamentoService : falha
+        PagamentoService -> PagamentoRepository : atualizarStatus(ESTORNO_PENDENTE)
+    end
+else sem reembolso
+    Cancelamento -> Notificacao : notificarCancelamentoSemReembolso(cliente)
+end
+
+@enduml
+```
+
+### 4.5.2 Diagrama de Classes de Projeto
+
+```plantuml
+@startuml
+title Diagrama de Classes de Projeto
+
+skinparam classAttributeIconSize 0
+
+package "Fronteira" {
+    class TelaCadastro
+    class TelaBuscaPrestador
+    class TelaAgendamento
+    class TelaSessoes
+}
+
+package "Controle" {
+    class ContaController {
+        +iniciarCadastro(contato)
+        +validarCodigo(contato, codigo)
+        +concluirCadastro(dados)
+    }
+
+    class BuscaController {
+        +buscarPrestadores(filtros)
+        +obterPerfil(profissionalId)
+    }
+
+    class SessaoController {
+        +reservarSlot(slotId)
+        +solicitarSessao(reservaId)
+        +confirmarAtendimento(sessaoId)
+        +pagarSessao(sessaoId, metodo)
+        +cancelarSessao(sessaoId)
+    }
+}
+
+package "Aplicacao" {
+    class ContaService
+    class BuscaProfissionalService
+    class ContratacaoSessaoService
+    class CancelamentoSessaoService
+    class PagamentoService
+    class NotificacaoService
+    class PoliticaCancelamentoService
+    class ValidacaoContatoService
+    class TermoService
+}
+
+package "Dominio" {
+    abstract class Usuario {
+        -Long id
+        -String nome
+        -String email
+        -String senhaHash
+        -String telefone
+        -String localizacao
+        -String fotoPerfil
+    }
+
+    class Cliente {
+        -String objetivos
+    }
+
+    class Profissional {
+        -String tipoProfissional
+        -String registroProfissional
+        -String descricaoProfissional
+        -Decimal valorSessao
+        -String modalidadeAtendimento
+    }
+
+    class Especialidade
+    class Portfolio
+
+    class Agenda {
+        +criarSlot(inicio, fim)
+        +liberarSlot(slotId)
+    }
+
+    class SlotDisponivel {
+        -DateTime dataHoraInicio
+        -DateTime dataHoraFim
+        -StatusSlot status
+        +reservarTemporariamente()
+        +ocupar()
+        +liberar()
+    }
+
+    class Sessao {
+        -StatusSessao status
+        -Decimal valor
+        -String modalidade
+        +confirmar()
+        +cancelar()
+        +registrarRealizacao()
+    }
+
+    class Pagamento {
+        -Decimal valor
+        -MetodoPagamento metodoPagamento
+        -StatusPagamento statusPagamento
+        -String transacaoExternaId
+        +marcarPago()
+        +marcarEstornado()
+    }
+
+    class PlanoTreino
+    class Exercicio
+    class Avaliacao
+}
+
+package "Persistencia" {
+    interface UsuarioRepository
+    interface ProfissionalRepository
+    interface AgendaRepository
+    interface SessaoRepository
+    interface PagamentoRepository
+    interface AvaliacaoRepository
+}
+
+package "Integracoes" {
+    interface GatewayPagamento
+    interface ProvedorNotificacao
+    interface ObjectStorage
+}
+
+Usuario <|-- Cliente
+Usuario <|-- Profissional
+Profissional "1" --> "1..*" Especialidade
+Profissional "1" --> "0..*" Portfolio
+Profissional "1" --> "1" Agenda
+Agenda "1" --> "0..*" SlotDisponivel
+Cliente "1" --> "0..*" Sessao
+Profissional "1" --> "0..*" Sessao
+Sessao "1" --> "1" SlotDisponivel
+Sessao "1" --> "1" Pagamento
+Sessao "1" --> "0..1" PlanoTreino
+Sessao "1" --> "0..1" Avaliacao
+PlanoTreino "1" --> "1..*" Exercicio
+
+TelaCadastro --> ContaController
+TelaBuscaPrestador --> BuscaController
+TelaAgendamento --> SessaoController
+TelaSessoes --> SessaoController
+ContaController --> ContaService
+BuscaController --> BuscaProfissionalService
+SessaoController --> ContratacaoSessaoService
+SessaoController --> CancelamentoSessaoService
+SessaoController --> PagamentoService
+ContaService --> UsuarioRepository
+BuscaProfissionalService --> ProfissionalRepository
+BuscaProfissionalService --> AvaliacaoRepository
+BuscaProfissionalService --> AgendaRepository
+ContratacaoSessaoService --> AgendaRepository
+ContratacaoSessaoService --> SessaoRepository
+ContratacaoSessaoService --> NotificacaoService
+CancelamentoSessaoService --> SessaoRepository
+CancelamentoSessaoService --> AgendaRepository
+CancelamentoSessaoService --> PoliticaCancelamentoService
+PagamentoService --> GatewayPagamento
+PagamentoService --> PagamentoRepository
+NotificacaoService --> ProvedorNotificacao
+
+@enduml
+```
+
+### 4.5.3 Diagrama de Componentes com Interfaces Explicitas
+
+```plantuml
+@startuml
+title Diagrama de Componentes com Interfaces Explicitas
+
+skinparam componentStyle rectangle
+
+actor "Cliente" as Cliente
+actor "Prestador de Servico" as Prestador
+
+component "Aplicativo Web/Mobile" as App
+component "API REST" as API
+component "Modulo de Contas" as Contas
+component "Modulo de Busca" as Busca
+component "Modulo de Agenda e Sessoes" as Sessoes
+component "Modulo de Pagamentos" as Pagamentos
+component "Modulo de Notificacoes" as Notificacoes
+component "Modulo de Portfolio e Midias" as Midias
+database "Banco de Dados Relacional" as DB
+queue "Fila de Eventos" as Fila
+cloud "Gateway de Pagamento" as Gateway
+cloud "Servico de E-mail/Push" as ProviderNotificacao
+cloud "Object Storage" as Storage
+
+interface "IAPIPlataforma" as IAPI
+interface "IContaService" as IConta
+interface "IBuscaProfissionalService" as IBusca
+interface "ISessaoService" as ISessao
+interface "IPagamentoService" as IPagamento
+interface "INotificacaoService" as INotificacao
+interface "IMidiaService" as IMidia
+interface "IUsuarioRepository" as IUsuarioRepo
+interface "IProfissionalRepository" as IProfissionalRepo
+interface "IAgendaRepository" as IAgendaRepo
+interface "ISessaoRepository" as ISessaoRepo
+interface "IPagamentoRepository" as IPagamentoRepo
+interface "IGatewayPagamento" as IGateway
+interface "IProvedorNotificacao" as IProviderNotif
+interface "IObjectStorage" as IStorage
+
+Cliente --> App
+Prestador --> App
+App --> IAPI
+IAPI - API
+
+API --> IConta
+API --> IBusca
+API --> ISessao
+API --> IPagamento
+API --> IMidia
+
+IConta - Contas
+IBusca - Busca
+ISessao - Sessoes
+IPagamento - Pagamentos
+INotificacao - Notificacoes
+IMidia - Midias
+
+Contas --> IUsuarioRepo
+Busca --> IProfissionalRepo
+Busca --> IAgendaRepo
+Sessoes --> IAgendaRepo
+Sessoes --> ISessaoRepo
+Sessoes --> INotificacao
+Sessoes --> IPagamento
+Pagamentos --> IPagamentoRepo
+Pagamentos --> IGateway
+Pagamentos --> INotificacao
+Notificacoes --> IProviderNotif
+Midias --> IStorage
+
+IUsuarioRepo - DB
+IProfissionalRepo - DB
+IAgendaRepo - DB
+ISessaoRepo - DB
+IPagamentoRepo - DB
+IGateway - Gateway
+IProviderNotif - ProviderNotificacao
+IStorage - Storage
+
+Sessoes --> Fila : publica eventos de sessao
+Pagamentos --> Fila : publica eventos de pagamento
+Fila --> Notificacoes : consome eventos para envio assincrono
+
+@enduml
+```
+
+| Interface | Responsabilidade |
+|---|---|
+| `IAPIPlataforma` | Expor operacoes da plataforma para o aplicativo web/mobile por HTTPS |
+| `IContaService` | Criar conta, validar contato e registrar aceite de termos |
+| `IBuscaProfissionalService` | Buscar profissionais por filtros e montar perfil publico |
+| `ISessaoService` | Reservar slot, solicitar sessao, confirmar atendimento e cancelar sessao |
+| `IPagamentoService` | Processar pagamento e solicitar estorno quando aplicavel |
+| `INotificacaoService` | Enviar notificacoes de sessao, pagamento, cancelamento e estorno |
+| `IGatewayPagamento` | Isolar a integracao com a Instituicao Financeira |
+| `IObjectStorage` | Isolar armazenamento externo de imagens e videos |
+
+### 4.5.4 Especificacao de Taticas e Padroes de Projeto e Arquitetura
+
+| Decisao | Tatica ou Padrao | Aplicacao no Projeto | Requisitos Relacionados |
+|---|---|---|---|
+| Separar interface, aplicacao, dominio, persistencia e integracoes | Arquitetura em camadas | Controllers recebem requisicoes, services coordenam casos de uso e repositories isolam persistencia | RNF18, RNF19 |
+| Organizar regras por caso de uso | Controller + Service Layer | `ContaService`, `BuscaProfissionalService`, `ContratacaoSessaoService`, `CancelamentoSessaoService` e `PagamentoService` centralizam fluxos | Todos os UCs |
+| Isolar banco e fornecedores externos | Repository e Adapter | Repositories e interfaces externas evitam dependencia direta de tecnologia concreta | RNF08, RNF15, RNF19 |
+| Evitar conflito de agenda | Lock no slot e reserva temporaria com TTL | `AgendaRepository` bloqueia o slot por ate 10 minutos durante a contratacao | RF19, RNF02 |
+| Garantir consistencia entre sessao, pagamento e slot | Transacao de aplicacao | Pagamento aprovado atualiza `Pagamento`, `Sessao` e `SlotDisponivel` como uma unidade logica | RF25 |
+| Nao bloquear o fluxo por notificacoes | Fila de eventos | Confirmacoes e cancelamentos publicam eventos processados pelo modulo de notificacoes | RF26, RF31, RNF04 |
+| Proteger dados de pagamento | Gateway externo PCI-DSS | A plataforma nao armazena dados de cartao, apenas status e identificador da transacao | RF24, RNF08 |
+| Melhorar desempenho da busca | Indexacao e cache de leitura | Filtros por localizacao, especialidade, modalidade e avaliacao devem usar indices e cache curto | RF13, RF17, RNF01 |
+| Atender LGPD | Minimizacao de dados e consentimento explicito | Cadastro coleta dados em etapas, registra aceite de termos e permite exclusao de dados | RF01, RF03, RNF09 |
+| Proteger credenciais | Hash seguro com bcrypt | Senhas sao persistidas apenas como `senhaHash` | RNF06 |
+| Permitir crescimento da plataforma | Escalabilidade horizontal e componentes stateless | API e services podem rodar em multiplas instancias atras de balanceador | RNF13, RNF18 |
+| Variar regra de cancelamento sem alterar controller | Strategy | `PoliticaCancelamentoService` encapsula regras de prazo, taxa e reembolso | UC06, RF29, RF32 |
+| Criar perfis conforme tipo de usuario | Factory Method | Criacao de `Cliente` ou `Profissional` depende do `tipoPerfil` informado no cadastro | UC01, RF04, RF05 |
+| Controlar transicoes da sessao | State / Maquina de estados | `Sessao` segue os estados `AGENDADA`, `AGUARDANDO_PAGAMENTO`, `CONFIRMADA`, `REALIZADA` e `CANCELADA` | UC05, UC06 |

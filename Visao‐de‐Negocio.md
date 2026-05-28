@@ -780,3 +780,91 @@ Para os quatro casos de uso principais especificados na seção 3.2, os diagrama
 | Variar regra de cancelamento sem alterar controller | Strategy | `PoliticaCancelamentoService` encapsula regras de prazo, taxa e reembolso | UC06, RF29, RF32 |
 | Criar perfis conforme tipo de usuario | Factory Method | Criacao de `Cliente` ou `Profissional` depende do `tipoPerfil` informado no cadastro | UC01, RF04, RF05 |
 | Controlar transicoes da sessao | State / Maquina de estados | `Sessao` segue os estados `AGENDADA`, `AGUARDANDO_PAGAMENTO`, `CONFIRMADA`, `REALIZADA` e `CANCELADA` | UC05, UC06 |
+
+---
+
+# 5 Arquitetura em Camadas e Plano de Testes
+
+## 5.1 Diagrama de Pacotes — Arquitetura em 5 Camadas
+
+A plataforma é estruturada em cinco camadas horizontais com dependência unidirecional de cima para baixo: a Apresentação depende da Interface, que depende da Aplicação, que depende do Domínio, que depende da Infraestrutura. O Domínio nunca importa de camadas superiores e define interfaces (portas) que a Infraestrutura implementa (adaptadores), seguindo o princípio de inversão de dependência.
+
+
+
+### Descrição das Camadas e Pacotes
+
+| Camada | Pacote(s) | Conteúdo principal | Responsabilidade |
+|---|---|---|---|
+| **1 — Apresentação** | `web` | `TelaLogin`, `TelaInicial`, `TelaBuscaProfissional`, `TelaAgendamento`, `TelaPagamento`, `TelaSessoesAgendadas`, `TelaHistorico` | Renderiza a interface para o usuário final (web / mobile); não contém regra de negócio |
+| **2 — Interface (API)** | `api.controllers` | `ContaController`, `BuscaController`, `SessaoController`, `PagamentoController`, `PerfilController`, `AgendaController`, `AvaliacaoController` | Recebe requisições HTTP, valida entrada, delega aos serviços de aplicação e formata a resposta |
+| **3 — Aplicação** | `application.services` | `ContaService`, `BuscaProfissionalService`, `ContratacaoSessaoService`, `CancelamentoSessaoService`, `PagamentoService`, `NotificacaoService`, `PlanoTreinoService` | Orquestra os casos de uso: coordena entidades de domínio, repositórios e publicação de eventos; não contém regra de negócio pura |
+| **3 — Aplicação** | `application.events` | `SessaoAgendadaEvent`, `PagamentoAprovadoEvent`, `SessaoCanceladaEvent` | Desacopla notificações e integrações do fluxo principal via publicação assíncrona de eventos |
+| **4 — Domínio** | `domain.model` | `Usuario`, `Cliente`, `Profissional`, `Sessao`, `SlotDisponivel`, `Agenda`, `Pagamento`, `Avaliacao`, `PlanoTreino`, `Exercicio`, `Especialidade`, `Portfolio` | Entidades e value objects que encapsulam as regras e invariantes de negócio |
+| **4 — Domínio** | `domain.services` | `PoliticaCancelamentoService`, `ValidacaoAgendaService`, `CalculoReembolsoService` | Regras de negócio que envolvem mais de uma entidade e não pertencem naturalmente a nenhuma delas |
+| **4 — Domínio** | `domain.repositories` | `IUsuarioRepository`, `ISessaoRepository`, `IAgendaRepository`, `IPagamentoRepository`, `IAvaliacaoRepository` | Interfaces (portas) que definem o contrato de persistência sem acoplamento a tecnologia |
+| **5 — Infraestrutura** | `persistence` | `UsuarioRepositoryImpl`, `SessaoRepositoryImpl`, `AgendaRepositoryImpl`, `PagamentoRepositoryImpl` | Implementa as interfaces de repositório usando ORM / banco relacional |
+| **5 — Infraestrutura** | `adapters` | `GatewayPagamentoAdapter`, `NotificacaoAdapter`, `ObjectStorageAdapter` | Implementa a integração com serviços externos, isolando a plataforma de tecnologias específicas |
+| **5 — Infraestrutura** | `external` | Instituição Financeira (gateway PCI-DSS), Serviço de E-mail/SMS, Object Storage (S3) | Sistemas de terceiros; a plataforma comunica-se apenas pelos adaptadores correspondentes |
+
+---
+
+## 5.2 Plano de Testes — UC05 Contratar Sessão
+
+O caso de uso **UC05 — Contratar Sessão** é o caso de uso principal do sistema: representa a transação de negócio central (reserva, confirmação e pagamento de uma sessão) e envolve o maior número de atores, estados e fluxos alternativos.
+
+### 5.2.1 Estratégia de Teste
+
+**Abordagem:** caixa preta (*black-box*) orientada pela especificação do caso de uso. Os casos de teste são derivados diretamente dos passos do fluxo principal e dos fluxos alternativos descritos em UC05, sem conhecimento prévio da implementação interna.
+
+**Técnica:** *geração de casos de teste a partir da especificação do caso de uso* — cada passo do fluxo principal e cada fluxo alternativo origina ao menos um caso de teste que verifica o comportamento observável esperado do sistema.
+
+**Níveis de execução:**
+
+| Nível | Escopo | Ferramentas sugeridas |
+|---|---|---|
+| Unitário | Regras de negócio isoladas: `ValidacaoAgendaService`, `PoliticaCancelamentoService`, `CalculoReembolsoService` | JUnit / Jest + mocks |
+| Integração | Colaboração entre `ContratacaoSessaoService`, repositórios e adaptadores com banco em memória | Spring Boot Test / Testcontainers |
+| Sistema | Fluxo completo via API REST, incluindo stub da Instituição Financeira | Postman / REST-assured + WireMock |
+
+**Critério de cobertura:** todos os passos do fluxo principal (FP1–FP6) e todos os fluxos alternativos (FA1–FA4) devem ter ao menos um caso de teste associado.
+
+**Critério de saída:** todos os casos de teste executados; nenhum defeito de severidade crítica ou alta em aberto.
+
+---
+
+### 5.2.2 Especificação dos Casos de Teste
+
+#### Tabela de Casos de Teste — UC05 Contratar Sessão
+
+| ID | Derivado de | Objetivo | Pré-condições | Dados de entrada | Passos de execução | Resultado esperado | Pós-condições |
+|---|---|---|---|---|---|---|---|
+| **CT01** | FP-1 | Exibir agenda com slots disponíveis ao iniciar o agendamento | Cliente autenticado; prestador com ao menos um slot com status `DISPONIVEL` | ID do prestador de serviço | Cliente aciona "Agendar Sessão" no perfil do prestador | Sistema exibe a agenda com os slots `DISPONIVEL` organizados por data; cada slot mostra data, horário de início e fim | Nenhuma alteração de estado no sistema |
+| **CT02** | FP-1 | Informar cliente quando prestador não possui slots disponíveis | Cliente autenticado; prestador sem nenhum slot com status `DISPONIVEL` | ID do prestador de serviço | Cliente aciona "Agendar Sessão" no perfil do prestador | Sistema exibe mensagem informando ausência de horários disponíveis e sugere retornar à busca ou explorar modalidade online | Nenhuma sessão criada |
+| **CT03** | FP-2 | Criar reserva temporária de 10 minutos ao selecionar um slot | Cliente autenticado; slot com status `DISPONIVEL` existente | ID do slot, data e horário selecionados | Cliente seleciona slot disponível na agenda | Sistema cria reserva temporária com TTL de 10 minutos; slot bloqueado para concorrência; resumo exibido ao cliente contendo: nome do prestador, data, horário, duração e valor total | Slot em reserva temporária por até 10 min; status do slot não alterado para outros clientes |
+| **CT04** | FA4 | Detectar conflito de agendamento simultâneo no mesmo slot | Dois clientes autenticados; mesmo slot `DISPONIVEL` | Mesmo ID de slot acionado por dois clientes simultaneamente | Dois clientes selecionam o mesmo slot ao mesmo tempo | O cliente que chega por segundo recebe mensagem de conflito e é redirecionado para a agenda do prestador para nova seleção; o slot permanece reservado pelo primeiro cliente | Slot reservado pelo primeiro cliente; segundo cliente sem sessão criada |
+| **CT05** | FP-2 / RNF02 | Liberar slot automaticamente após expiração da reserva temporária sem confirmação | Slot em reserva temporária por exatamente 10 minutos sem ação do cliente | TTL da reserva = 10 min | Nenhuma ação do cliente durante 10 minutos após a reserva | Reserva expira automaticamente; slot retorna ao status `DISPONIVEL` | Slot `DISPONIVEL`; nenhuma `Sessao` criada |
+| **CT06** | FP-3 | Registrar sessão com status AGENDADA e notificar o prestador | Slot em reserva temporária válida (dentro dos 10 min) | Confirmação da solicitação pelo cliente | Cliente confirma a solicitação de agendamento | Sistema registra `Sessao` com status `AGENDADA`; notificação enviada ao prestador contendo dados da solicitação | `Sessao` criada com status `AGENDADA`; slot ainda reservado |
+| **CT07** | FP-4 | Atualizar sessão para AGUARDANDO_PAGAMENTO após confirmação do prestador | `Sessao` com status `AGENDADA`; prazo de confirmação vigente | Confirmação do prestador | Prestador acessa a solicitação e confirma o atendimento | Sistema atualiza `Sessao` para `AGUARDANDO_PAGAMENTO`; cliente notificado para realizar o pagamento | `Sessao` com status `AGUARDANDO_PAGAMENTO` |
+| **CT08** | FA1 | Cancelar automaticamente a sessão quando o prestador não responde no prazo | `Sessao` com status `AGENDADA`; prazo de confirmação do prestador esgotado | Nenhuma ação do prestador dentro do prazo | Prazo de confirmação transcorre sem resposta do prestador | Sistema cancela a sessão automaticamente; slot liberado (status `DISPONIVEL`); cliente notificado com orientação para escolher outro prestador ou horário | `Sessao` com status `CANCELADA`; slot `DISPONIVEL` |
+| **CT09** | FA2 | Liberar slot e notificar cliente quando prestador recusa o agendamento | `Sessao` com status `AGENDADA` | Recusa do prestador com motivo informado | Prestador acessa a solicitação e recusa, informando o motivo | Sistema libera o slot (status `DISPONIVEL`); cliente notificado com o motivo informado pelo prestador | `Sessao` com status `CANCELADA`; slot `DISPONIVEL` |
+| **CT10** | FP-5 / FP-6 | Confirmar sessão após pagamento via PIX aprovado pela Instituição Financeira | `Sessao` com status `AGUARDANDO_PAGAMENTO`; stub da Instituição Financeira configurado para aprovar | Método de pagamento: PIX | Cliente seleciona PIX e confirma; Instituição Financeira aprova a transação | Sistema registra `Pagamento` com status `PAGO`; `Sessao` atualizada para `CONFIRMADA`; `SlotDisponivel` marcado como `OCUPADO`; ambas as partes notificadas com detalhes da sessão | `Pagamento` `PAGO`; `Sessao` `CONFIRMADA`; slot `OCUPADO` |
+| **CT11** | FP-5 / FP-6 | Confirmar sessão após pagamento via cartão de crédito aprovado | `Sessao` com status `AGUARDANDO_PAGAMENTO`; stub configurado para aprovar | Método de pagamento: cartão de crédito | Cliente seleciona cartão de crédito e confirma; Instituição Financeira aprova | Sistema registra `Pagamento` como `PAGO`; `Sessao` para `CONFIRMADA`; slot para `OCUPADO`; ambas as partes notificadas | `Pagamento` `PAGO`; `Sessao` `CONFIRMADA`; slot `OCUPADO` |
+| **CT12** | FP-5 / FP-6 | Confirmar sessão após pagamento via cartão de débito aprovado | `Sessao` com status `AGUARDANDO_PAGAMENTO`; stub configurado para aprovar | Método de pagamento: cartão de débito | Cliente seleciona cartão de débito e confirma; Instituição Financeira aprova | Sistema registra `Pagamento` como `PAGO`; `Sessao` para `CONFIRMADA`; slot para `OCUPADO`; ambas as partes notificadas | `Pagamento` `PAGO`; `Sessao` `CONFIRMADA`; slot `OCUPADO` |
+| **CT13** | FA3 | Manter sessão em AGUARDANDO_PAGAMENTO quando Instituição Financeira recusa o pagamento | `Sessao` com status `AGUARDANDO_PAGAMENTO`; stub configurado para recusar | Dados de pagamento inválidos ou recusados | Cliente confirma pagamento; Instituição Financeira recusa a transação | Sistema notifica o cliente sobre a recusa e solicita nova forma de pagamento; `Sessao` permanece em `AGUARDANDO_PAGAMENTO` | `Sessao` em `AGUARDANDO_PAGAMENTO`; nenhum `Pagamento` registrado como `PAGO` |
+| **CT14** | FA3 / RNF02 | Cancelar sessão automaticamente após expiração do prazo de pagamento | `Sessao` com status `AGUARDANDO_PAGAMENTO`; prazo de pagamento esgotado sem ação do cliente | Nenhuma ação do cliente dentro do prazo | Prazo de pagamento transcorre sem tentativa de pagamento | `Sessao` cancelada automaticamente; slot liberado (status `DISPONIVEL`); cliente notificado | `Sessao` `CANCELADA`; slot `DISPONIVEL` |
+| **CT15** | FP-6 | Verificar integridade e conteúdo das notificações após confirmação da sessão | `Sessao` confirmada com `Pagamento` aprovado | — | Pagamento aprovado pela Instituição Financeira no passo FP-6 | Notificação enviada ao cliente contém: nome do prestador, data, horário e modalidade da sessão. Notificação enviada ao prestador contém: nome do cliente, data, horário e modalidade da sessão | Ambas as notificações entregues com dados corretos; `Sessao` `CONFIRMADA` |
+
+#### Rastreabilidade Fluxo × Casos de Teste
+
+| Fluxo | Passo | Casos de Teste |
+|---|---|---|
+| Fluxo Principal | FP-1: Cliente seleciona "Agendar Sessão" | CT01, CT02 |
+| Fluxo Principal | FP-2: Cliente seleciona data e horário | CT03, CT05 |
+| Fluxo Principal | FP-3: Cliente confirma a solicitação | CT06 |
+| Fluxo Principal | FP-4: Prestador confirma o atendimento | CT07 |
+| Fluxo Principal | FP-5: Cliente seleciona método de pagamento | CT10, CT11, CT12 |
+| Fluxo Principal | FP-6: Instituição Financeira aprova o pagamento | CT10, CT11, CT12, CT15 |
+| FA1 | Prestador não responde dentro do prazo | CT08 |
+| FA2 | Prestador recusa o agendamento | CT09 |
+| FA3 | Pagamento recusado pela Instituição Financeira | CT13, CT14 |
+| FA4 | Slot ocupado durante a reserva temporária | CT04 |

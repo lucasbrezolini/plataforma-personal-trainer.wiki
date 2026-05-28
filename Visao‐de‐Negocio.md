@@ -770,7 +770,7 @@ Para os quatro casos de uso principais especificados na seção 3.2, os diagrama
 
 A plataforma é estruturada em cinco camadas horizontais com dependência unidirecional de cima para baixo: a Apresentação depende da Interface, que depende da Aplicação, que depende do Domínio, que depende da Infraestrutura. O Domínio nunca importa de camadas superiores e define interfaces (portas) que a Infraestrutura implementa (adaptadores), seguindo o princípio de inversão de dependência.
 
-
+<img width="638" height="652" alt="image" src="https://github.com/user-attachments/assets/d86d0a44-413b-48af-9d6c-b2cfc2b5b75b" />
 
 ### Descrição das Camadas e Pacotes
 
